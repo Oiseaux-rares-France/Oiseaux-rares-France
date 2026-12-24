@@ -1,0 +1,25 @@
+body { color:#1d2421; background:#f6f8f6; }
+.main-container { max-width:1180px !important; }
+h1.title { margin-top:1.2rem; font-weight:700; }
+h2 { margin-top:2.2rem; font-size:1.45rem; }
+.intro { max-width:70ch; }
+.cartes { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:.8rem; }
+.carte { background:#fff; border:1px solid; border-radius:8px; padding:.8rem .9rem; font-size:.92rem; }
+.carte h3 { font-size:1.08rem; margin:.5rem 0 0; }
+.carte p { margin-bottom:.4rem; }
+.sci { font-style:italic; color:#59635e; font-size:.88rem; }
+.badge-statut { display:inline-block; border-radius:4px; padding:.1rem .5rem; font-size:.82rem; font-weight:600; white-space:nowrap; }
+.confirmer { color:#9a3412; font-weight:600; font-size:.88rem; }
+.filtres { display:flex; flex-wrap:wrap; gap:.5rem 2rem; margin-bottom:.6rem; }
+.filtres .form-group { margin-bottom:.5rem; }
+.filtres > .form-group:last-child { min-width:290px; }
+.reactable { margin-top:1.2rem; border-radius:8px; }
+@media (max-width:600px) {
+  .cartes { display:flex; overflow-x:auto; padding-bottom:.6rem; }
+  .carte { flex:0 0 72%; }
+}
+.boutons { gap:.6rem; margin:1.4rem 0 .4rem; }
+.boutons .nav-link { border:1px solid #1f5a46; color:#1f5a46; background:#fff; font-weight:600; }
+.boutons .nav-link.active { background:#1f5a46; color:#fff; }
+.boutons .nav-link:focus-visible { outline:3px solid #e3b93c; outline-offset:2px; }
+.tab-pane h2 { margin-top:1.4rem; }

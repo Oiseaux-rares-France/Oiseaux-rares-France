@@ -1,0 +1,390 @@
+﻿nom_sci;nom_fr;statut;statut_hiver;sensible;relu;source
+Cygnus olor;Cygne tuberculé;commun;;;non;proposition
+Cygnus atratus;Cygne noir;commun;;;non;proposition
+Cygnus columbianus;Cygne de Bewick;rare;;;non;proposition
+Cygnus cygnus;Cygne chanteur;très rare;;;non;proposition
+Anser anser;Oie cendrée;commun;;;non;proposition
+Anser albifrons;Oie rieuse;très rare;;;non;CEN PACA 2023 : occasionnel
+Anser fabalis|Anser serrirostris;Oie des moissons;très rare;;;non;proposition
+Branta leucopsis;Bernache nonnette;très rare;;;non;CEN PACA 2023 : occasionnel
+Branta bernicla;Bernache cravant;très rare;;;non;proposition
+Tadorna tadorna;Tadorne de Belon;commun;;;non;proposition
+Tadorna ferruginea;Tadorne casarca;très rare;;;non;proposition
+Alopochen aegyptiaca;Ouette d'Égypte;rare;;;non;proposition
+Aix galericulata;Canard mandarin;commun;;;non;proposition
+Spatula querquedula|Anas querquedula;Sarcelle d'été;peu commun;très rare;;non;proposition
+Spatula clypeata|Anas clypeata;Canard souchet;commun;;;non;proposition
+Mareca strepera|Anas strepera;Canard chipeau;commun;;;non;proposition
+Mareca penelope|Anas penelope;Canard siffleur;commun;;;non;proposition
+Anas platyrhynchos;Canard colvert;commun;;;non;proposition
+Anas acuta;Canard pilet;peu commun;;;non;proposition
+Anas crecca;Sarcelle d'hiver;commun;;;non;proposition
+Marmaronetta angustirostris;Marmaronette marbrée;très rare;;;non;proposition
+Netta rufina;Nette rousse;commun;;;non;proposition
+Aythya ferina;Fuligule milouin;commun;;;non;proposition
+Aythya nyroca;Fuligule nyroca;rare;;;non;proposition
+Aythya fuligula;Fuligule morillon;commun;;;non;proposition
+Aythya marila;Fuligule milouinan;très rare;;;non;CEN PACA 2023 : occasionnel
+Somateria mollissima;Eider à duvet;rare;;;non;CEN PACA 2023 : occasionnel
+Melanitta fusca;Macreuse brune;rare;;;non;proposition
+Melanitta nigra;Macreuse noire;rare;;;non;proposition
+Clangula hyemalis;Harelde boréale;très rare;;;non;CEN PACA 2023 : occasionnel
+Bucephala clangula;Garrot à œil d'or;rare;;;non;CEN PACA 2023 : occasionnel
+Mergellus albellus;Harle piette;très rare;;;non;CEN PACA 2023 : occasionnel
+Mergus merganser;Harle bièvre;peu commun;;;non;proposition
+Mergus serrator;Harle huppé;peu commun;;;non;proposition
+Oxyura leucocephala;Érismature à tête blanche;très rare;;;non;proposition
+Tetrastes bonasia;Gélinotte des bois;rare;;oui;non;proposition
+Lagopus muta;Lagopède alpin;peu commun;;oui;non;proposition
+Lyrurus tetrix|Tetrao tetrix;Tétras lyre;peu commun;;oui;non;proposition
+Alectoris graeca;Perdrix bartavelle;rare;;oui;non;proposition
+Alectoris rufa;Perdrix rouge;commun;;;non;proposition
+Perdix perdix;Perdrix grise;rare;;;non;proposition
+Coturnix coturnix;Caille des blés;peu commun;très rare;;non;proposition
+Phasianus colchicus;Faisan de Colchide;commun;;;non;proposition
+Tachybaptus ruficollis;Grèbe castagneux;commun;;;non;proposition
+Podiceps grisegena;Grèbe jougris;très rare;;;non;CEN PACA 2023 : occasionnel
+Podiceps cristatus;Grèbe huppé;commun;;;non;proposition
+Podiceps auritus;Grèbe esclavon;rare;;;non;proposition
+Podiceps nigricollis;Grèbe à cou noir;commun;;;non;proposition
+Phoenicopterus roseus;Flamant rose;commun;;;non;proposition
+Phoeniconaias minor;Flamant nain;très rare;;;non;proposition
+Columba livia;Pigeon biset;commun;;;non;proposition
+Columba oenas;Pigeon colombin;commun;;;non;proposition
+Columba palumbus;Pigeon ramier;commun;;;non;proposition
+Streptopelia turtur;Tourterelle des bois;commun;très rare;;non;proposition
+Streptopelia decaocto;Tourterelle turque;commun;;;non;proposition
+Clamator glandarius;Coucou geai;peu commun;très rare;;non;proposition
+Cuculus canorus;Coucou gris;commun;très rare;;non;proposition
+Caprimulgus europaeus;Engoulevent d'Europe;peu commun;très rare;;non;proposition
+Tachymarptis melba|Apus melba;Martinet à ventre blanc;commun;très rare;;non;proposition
+Apus apus;Martinet noir;commun;très rare;;non;proposition
+Apus pallidus;Martinet pâle;peu commun;très rare;;non;proposition
+Rallus aquaticus;Râle d'eau;commun;;;non;proposition
+Crex crex;Râle des genêts;très rare;;oui;non;proposition
+Porzana porzana;Marouette ponctuée;rare;;;non;proposition
+Zapornia parva;Marouette poussin;rare;exceptionnel;;non;proposition
+Zapornia pusilla;Marouette de Baillon;rare;exceptionnel;;non;CEN PACA 2023 : occasionnel
+Gallinula chloropus;Gallinule poule-d'eau;commun;;;non;proposition
+Fulica atra;Foulque macroule;commun;;;non;proposition
+Porphyrio porphyrio;Talève sultane;rare;;;non;proposition
+Grus grus;Grue cendrée;commun;;;non;proposition
+Tetrax tetrax;Outarde canepetière;peu commun;;;non;proposition
+Burhinus oedicnemus;Œdicnème criard;peu commun;rare;;non;proposition
+Himantopus himantopus;Échasse blanche;commun;rare;;non;proposition
+Recurvirostra avosetta;Avocette élégante;commun;;;non;proposition
+Haematopus ostralegus;Huîtrier pie;peu commun;;;non;proposition
+Pluvialis squatarola;Pluvier argenté;commun;;;non;proposition
+Pluvialis apricaria;Pluvier doré;peu commun;;;non;proposition
+Pluvialis fulva;Pluvier fauve;très rare;;;non;proposition
+Pluvialis dominica;Pluvier bronzé;très rare;;;non;proposition
+Eudromias morinellus|Charadrius morinellus;Pluvier guignard;peu commun;exceptionnel;;non;proposition
+Charadrius hiaticula;Pluvier grand-gravelot;commun;;;non;proposition
+Thinornis dubius|Charadrius dubius;Pluvier petit-gravelot;commun;rare;;non;proposition
+Anarhynchus alexandrinus|Charadrius alexandrinus;Gravelot à collier interrompu;peu commun;;;non;proposition
+Vanellus vanellus;Vanneau huppé;commun;;;non;proposition
+Vanellus gregarius;Vanneau sociable;très rare;;;non;proposition
+Numenius phaeopus;Courlis corlieu;peu commun;rare;;non;proposition
+Numenius arquata;Courlis cendré;commun;;;non;proposition
+Limosa lapponica;Barge rousse;peu commun;rare;;non;proposition
+Limosa limosa;Barge à queue noire;peu commun;;;non;proposition
+Arenaria interpres;Tournepierre à collier;peu commun;;;non;proposition
+Calidris canutus;Bécasseau maubèche;peu commun;rare;;non;proposition
+Calidris pugnax|Philomachus pugnax;Combattant varié;commun;peu commun;;non;proposition
+Calidris falcinellus;Bécasseau falcinelle;rare;exceptionnel;;non;proposition
+Calidris ferruginea;Bécasseau cocorli;commun;très rare;;non;proposition
+Calidris temminckii;Bécasseau de Temminck;peu commun;rare;;non;proposition
+Calidris alba;Bécasseau sanderling;commun;;;non;proposition
+Calidris alpina;Bécasseau variable;commun;;;non;proposition
+Calidris maritima;Bécasseau violet;très rare;;;non;proposition
+Calidris minuta;Bécasseau minute;commun;;;non;proposition
+Calidris subruficollis;Bécasseau rousset;exceptionnel;;;non;CEN PACA 2023 : occasionnel
+Calidris melanotos;Bécasseau tacheté;très rare;exceptionnel;;non;proposition
+Limnodromus scolopaceus;Bécassin à long bec;exceptionnel;;;non;proposition
+Lymnocryptes minimus;Bécassine sourde;peu commun;;;non;proposition
+Gallinago media;Bécassine double;exceptionnel;;;non;CEN PACA 2023 : occasionnel
+Gallinago gallinago;Bécassine des marais;commun;;;non;proposition
+Scolopax rusticola;Bécasse des bois;peu commun;;;non;proposition
+Phalaropus lobatus;Phalarope à bec étroit;rare;exceptionnel;;non;proposition
+Phalaropus fulicarius;Phalarope à bec large;très rare;;;non;CEN PACA 2023 : occasionnel
+Xenus cinereus;Chevalier bargette;très rare;;;non;proposition
+Actitis hypoleucos;Chevalier guignette;commun;;;non;proposition
+Actitis macularius;Chevalier grivelé;exceptionnel;;;non;proposition
+Tringa ochropus;Chevalier culblanc;commun;;;non;proposition
+Tringa erythropus;Chevalier arlequin;commun;;;non;proposition
+Tringa nebularia;Chevalier aboyeur;commun;;;non;proposition
+Tringa flavipes;Chevalier à pattes jaunes;très rare;;;non;CEN PACA 2023 : occasionnel
+Tringa stagnatilis;Chevalier stagnatile;rare;exceptionnel;;non;CEN PACA 2023 : occasionnel
+Tringa glareola;Chevalier sylvain;commun;très rare;;non;proposition
+Tringa totanus;Chevalier gambette;commun;;;non;proposition
+Glareola pratincola;Glaréole à collier;rare;exceptionnel;;non;proposition
+Glareola nordmanni;Glaréole à ailes noires;très rare;;;non;CEN PACA 2023 : occasionnel
+Stercorarius skua;Grand Labbe;rare;;;non;proposition
+Stercorarius pomarinus;Labbe pomarin;rare;;;non;proposition
+Stercorarius parasiticus;Labbe parasite;rare;;;non;proposition
+Stercorarius longicaudus;Labbe à longue queue;très rare;;;non;CEN PACA 2023 : occasionnel
+Alca torda;Pingouin torda;peu commun;;;non;proposition
+Fratercula arctica;Macareux moine;rare;;;non;proposition
+Rissa tridactyla;Mouette tridactyle;rare;;;non;proposition
+Chroicocephalus genei;Goéland railleur;commun;peu commun;;non;proposition
+Chroicocephalus ridibundus;Mouette rieuse;commun;;;non;proposition
+Hydrocoloeus minutus;Mouette pygmée;peu commun;;;non;proposition
+Ichthyaetus melanocephalus;Mouette mélanocéphale;commun;;;non;proposition
+Ichthyaetus audouinii;Goéland d'Audouin;très rare;;;non;CEN PACA 2023 : occasionnel
+Larus canus;Goéland cendré;peu commun;;;non;proposition
+Larus argentatus;Goéland argenté;rare;;;non;CEN PACA 2023 : occasionnel
+Larus michahellis;Goéland leucophée;commun;;;non;proposition
+Larus cachinnans;Goéland pontique;très rare;;;non;CEN PACA 2023 : occasionnel
+Larus fuscus;Goéland brun;commun;;;non;proposition
+Larus marinus;Goéland marin;exceptionnel;;;non;proposition
+Larus hyperboreus;Goéland bourgmestre;exceptionnel;;;non;proposition
+Sternula albifrons;Sterne naine;peu commun;exceptionnel;;non;proposition
+Gelochelidon nilotica;Sterne hansel;peu commun;exceptionnel;;non;proposition
+Hydroprogne caspia;Sterne caspienne;peu commun;très rare;;non;proposition
+Chlidonias hybrida|Chlidonias hybridus;Guifette moustac;commun;rare;;non;proposition
+Chlidonias niger;Guifette noire;commun;exceptionnel;;non;proposition
+Chlidonias leucopterus;Guifette leucoptère;rare;exceptionnel;;non;proposition
+Sterna hirundo;Sterne pierregarin;commun;très rare;;non;proposition
+Sterna paradisaea;Sterne arctique;exceptionnel;;;non;proposition
+Thalasseus sandvicensis;Sterne caugek;commun;;;non;proposition
+Thalasseus bengalensis;Sterne voyageuse;exceptionnel;;;non;proposition
+Gavia stellata;Plongeon catmarin;rare;;;non;proposition
+Gavia arctica;Plongeon arctique;rare;;;non;proposition
+Gavia immer;Plongeon imbrin;rare;;;non;proposition
+Hydrobates pelagicus;Océanite tempête;rare;;;non;proposition
+Calonectris diomedea|Calonectris borealis;Puffin de Scopoli;peu commun;très rare;;non;proposition
+Puffinus yelkouan;Puffin yelkouan;peu commun;;;non;proposition
+Puffinus mauretanicus;Puffin des Baléares;très rare;;;non;CEN PACA 2023 : occasionnel
+Ciconia nigra;Cigogne noire;peu commun;rare;;non;proposition
+Ciconia ciconia;Cigogne blanche;commun;;;non;proposition
+Morus bassanus;Fou de Bassan;peu commun;;;non;proposition
+Microcarbo pygmaeus|Microcarbo pygmeus;Cormoran pygmée;très rare;;;non;CEN PACA 2023 : occasionnel
+Phalacrocorax carbo;Grand Cormoran;commun;;;non;proposition
+Gulosus aristotelis|Phalacrocorax aristotelis;Cormoran huppé;peu commun;;;non;proposition
+Pelecanus onocrotalus;Pélican blanc;exceptionnel;;;non;proposition
+Botaurus stellaris;Butor étoilé;peu commun;;;non;proposition
+Botaurus minutus|Ixobrychus minutus;Blongios nain;peu commun;exceptionnel;;non;proposition
+Nycticorax nycticorax;Bihoreau gris;commun;peu commun;;non;proposition
+Ardeola ralloides;Crabier chevelu;peu commun;très rare;;non;proposition
+Ardea ibis|Bubulcus ibis;Héron garde-bœufs;commun;;;non;proposition
+Egretta garzetta;Aigrette garzette;commun;;;non;proposition
+Egretta gularis;Aigrette des récifs;exceptionnel;;;non;CEN PACA 2023 : occasionnel
+Ardea alba|Casmerodius albus;Grande Aigrette;commun;;;non;proposition
+Ardea cinerea;Héron cendré;commun;;;non;proposition
+Ardea purpurea;Héron pourpré;commun;exceptionnel;;non;proposition
+Plegadis falcinellus;Ibis falcinelle;commun;;;non;proposition
+Threskiornis aethiopicus;Ibis sacré;rare;;;non;proposition
+Platalea leucorodia;Spatule blanche;commun;peu commun;;non;proposition
+Pandion haliaetus;Balbuzard pêcheur;peu commun;rare;;non;proposition
+Elanus caeruleus;Élanion blanc;très rare;;;non;CEN PACA 2023 : occasionnel
+Gypaetus barbatus;Gypaète barbu;rare;;oui;non;proposition
+Neophron percnopterus;Vautour percnoptère;rare;exceptionnel;oui;non;proposition
+Pernis apivorus;Bondrée apivore;commun;exceptionnel;;non;proposition
+Gyps fulvus;Vautour fauve;commun;;;non;proposition
+Aegypius monachus;Vautour moine;peu commun;;oui;non;proposition
+Circaetus gallicus;Circaète Jean-le-Blanc;commun;très rare;;non;proposition
+Clanga pomarina;Aigle pomarin;exceptionnel;;;non;CEN PACA 2023 : occasionnel
+Clanga clanga;Aigle criard;très rare;;;non;proposition
+Hieraaetus pennatus;Aigle botté;peu commun;peu commun;;non;proposition
+Aquila heliaca;Aigle impérial;exceptionnel;;;non;proposition
+Aquila chrysaetos;Aigle royal;peu commun;;oui;non;proposition
+Aquila fasciata;Aigle de Bonelli;rare;;oui;non;proposition
+Circus aeruginosus;Busard des roseaux;commun;;;non;proposition
+Circus cyaneus;Busard Saint-Martin;peu commun;;;non;proposition
+Circus macrourus;Busard pâle;très rare;très rare;;non;CEN PACA 2023 : occasionnel
+Circus pygargus;Busard cendré;peu commun;très rare;;non;proposition
+Accipiter nisus;Épervier d'Europe;commun;;;non;proposition
+Astur gentilis|Accipiter gentilis;Autour des palombes;peu commun;;;non;proposition
+Haliaeetus albicilla;Pygargue à queue blanche;très rare;;;non;CEN PACA 2023 : occasionnel
+Milvus milvus;Milan royal;peu commun;;;non;proposition
+Milvus migrans;Milan noir;commun;rare;;non;proposition
+Buteo lagopus;Buse pattue;très rare;;;non;proposition
+Buteo rufinus;Buse féroce;très rare;;;non;proposition
+Buteo buteo;Buse variable;commun;;;non;proposition
+Tyto alba;Effraie des clochers;peu commun;;;non;proposition
+Otus scops;Petit-duc scops;commun;rare;;non;proposition
+Bubo bubo;Grand-duc d'Europe;peu commun;;oui;non;proposition
+Glaucidium passerinum;Chevêchette d'Europe;rare;;oui;non;proposition
+Athene noctua;Chevêche d'Athéna;commun;;;non;proposition
+Strix aluco;Chouette hulotte;commun;;;non;proposition
+Asio otus;Hibou moyen-duc;peu commun;;;non;proposition
+Asio flammeus;Hibou des marais;rare;;;non;proposition
+Aegolius funereus;Nyctale de Tengmalm;rare;;oui;non;proposition
+Upupa epops;Huppe fasciée;commun;rare;;non;proposition
+Alcedo atthis;Martin-pêcheur d'Europe;commun;;;non;proposition
+Merops apiaster;Guêpier d'Europe;commun;exceptionnel;;non;proposition
+Coracias garrulus;Rollier d'Europe;commun;exceptionnel;;non;proposition
+Jynx torquilla;Torcol fourmilier;peu commun;rare;;non;proposition
+Dryocopus martius;Pic noir;commun;;;non;proposition
+Picus viridis;Pic vert;commun;;;non;proposition
+Dryobates minor|Dendrocopos minor;Pic épeichette;commun;;;non;proposition
+Dendrocopos major;Pic épeiche;commun;;;non;proposition
+Falco naumanni;Faucon crécerellette;commun;rare;;non;proposition
+Falco tinnunculus;Faucon crécerelle;commun;;;non;proposition
+Falco vespertinus;Faucon kobez;peu commun;exceptionnel;;non;proposition
+Falco eleonorae;Faucon d'Éléonore;rare;exceptionnel;;non;proposition
+Falco columbarius;Faucon émerillon;peu commun;;;non;proposition
+Falco subbuteo;Faucon hobereau;commun;exceptionnel;;non;proposition
+Falco biarmicus;Faucon lanier;exceptionnel;;;non;proposition
+Falco cherrug;Faucon sacre;exceptionnel;;;non;proposition
+Falco peregrinus;Faucon pèlerin;peu commun;;;non;proposition
+Psittacula krameri|Alexandrinus krameri;Perruche à collier;commun;;;non;proposition
+Agapornis fischeri;Inséparable de Fischer;commun;;;non;proposition
+Agapornis personatus;Inséparable masqué;commun;;;non;proposition
+Oriolus oriolus;Loriot d'Europe;commun;exceptionnel;;non;proposition
+Lanius collurio;Pie-grièche écorcheur;commun;exceptionnel;;non;proposition
+Lanius excubitor;Pie-grièche grise;très rare;;;non;proposition
+Lanius meridionalis;Pie-grièche méridionale;peu commun;;;non;proposition
+Lanius minor;Pie-grièche à poitrine rose;très rare;exceptionnel;;non;proposition
+Lanius senator;Pie-grièche à tête rousse;rare;exceptionnel;;non;proposition
+Garrulus glandarius;Geai des chênes;commun;;;non;proposition
+Pica pica;Pie bavarde;commun;;;non;proposition
+Nucifraga caryocatactes;Cassenoix moucheté;commun;;;non;proposition
+Pyrrhocorax pyrrhocorax;Crave à bec rouge;commun;;;non;proposition
+Pyrrhocorax graculus;Chocard à bec jaune;commun;;;non;proposition
+Corvus monedula|Coloeus monedula;Choucas des tours;commun;;;non;proposition
+Corvus frugilegus;Corbeau freux;commun;;;non;proposition
+Corvus corone;Corneille noire;commun;;;non;proposition
+Corvus cornix;Corneille mantelée;rare;;;non;proposition
+Corvus corax;Grand Corbeau;commun;;;non;proposition
+Periparus ater;Mésange noire;commun;;;non;proposition
+Lophophanes cristatus;Mésange huppée;commun;;;non;proposition
+Poecile palustris;Mésange nonnette;commun;;;non;proposition
+Poecile montanus;Mésange boréale;commun;;;non;proposition
+Cyanistes caeruleus;Mésange bleue;commun;;;non;proposition
+Parus major;Mésange charbonnière;commun;;;non;proposition
+Remiz pendulinus;Rémiz penduline;peu commun;;;non;proposition
+Lullula arborea;Alouette lulu;commun;;;non;proposition
+Alauda arvensis;Alouette des champs;commun;;;non;proposition
+Galerida cristata;Cochevis huppé;commun;;;non;proposition
+Eremophila alpestris;Alouette haussecol;exceptionnel;;;non;CEN PACA 2023 : occasionnel
+Calandrella brachydactyla;Alouette calandrelle;peu commun;très rare;;non;proposition
+Melanocorypha calandra;Alouette calandre;rare;;oui;non;proposition
+Panurus biarmicus;Panure à moustaches;peu commun;;;non;proposition
+Cisticola juncidis;Cisticole des joncs;commun;;;non;proposition
+Iduna caligata;Hypolaïs bottée;exceptionnel;;;non;proposition
+Hippolais polyglotta;Hypolaïs polyglotte;commun;très rare;;non;proposition
+Hippolais icterina;Hypolaïs ictérine;peu commun;très rare;;non;proposition
+Acrocephalus paludicola;Phragmite aquatique;très rare;;;non;CEN PACA 2023 : occasionnel
+Acrocephalus melanopogon;Lusciniole à moustaches;peu commun;;;non;proposition
+Acrocephalus schoenobaenus;Phragmite des joncs;commun;très rare;;non;proposition
+Acrocephalus palustris;Rousserolle verderolle;peu commun;très rare;;non;proposition
+Acrocephalus scirpaceus;Rousserolle effarvatte;commun;très rare;;non;proposition
+Acrocephalus arundinaceus;Rousserolle turdoïde;commun;très rare;;non;proposition
+Locustella luscinioides;Locustelle luscinioïde;rare;très rare;;non;proposition
+Locustella naevia;Locustelle tachetée;peu commun;très rare;;non;proposition
+Riparia riparia;Hirondelle de rivage;commun;très rare;;non;proposition
+Ptyonoprogne rupestris;Hirondelle de rochers;commun;;;non;proposition
+Hirundo rustica;Hirondelle rustique;commun;rare;;non;proposition
+Cecropis rufula|Cecropis daurica;Hirondelle rousseline;peu commun;très rare;;non;proposition
+Delichon urbicum;Hirondelle de fenêtre;commun;très rare;;non;proposition
+Phylloscopus bonelli;Pouillot de Bonelli;commun;très rare;;non;proposition
+Phylloscopus sibilatrix;Pouillot siffleur;peu commun;très rare;;non;proposition
+Phylloscopus inornatus;Pouillot à grands sourcils;rare;;;non;CEN PACA 2023 : occasionnel
+Phylloscopus proregulus;Pouillot de Pallas;très rare;;;non;proposition
+Phylloscopus fuscatus;Pouillot brun;très rare;;;non;proposition
+Phylloscopus schwarzi;Pouillot de Schwarz;exceptionnel;;;non;proposition
+Phylloscopus trochilus;Pouillot fitis;commun;très rare;;non;proposition
+Phylloscopus collybita;Pouillot véloce;commun;;;non;proposition
+Phylloscopus ibericus;Pouillot ibérique;rare;très rare;;non;proposition
+Cettia cetti;Bouscarle de Cetti;commun;;;non;proposition
+Aegithalos caudatus;Orite à longue queue;commun;;;non;proposition
+Sylvia atricapilla;Fauvette à tête noire;commun;;;non;proposition
+Sylvia borin;Fauvette des jardins;commun;très rare;;non;proposition
+Curruca curruca|Sylvia curruca;Fauvette babillarde;peu commun;très rare;;non;proposition
+Curruca hortensis|Sylvia hortensis;Fauvette orphée;peu commun;très rare;;non;proposition
+Curruca conspicillata|Sylvia conspicillata;Fauvette à lunettes;peu commun;très rare;;non;proposition
+Curruca undata|Sylvia undata;Fauvette pitchou;commun;;;non;proposition
+Curruca subalpina|Sylvia subalpina;Fauvette de Moltoni;très rare;très rare;;non;CEN PACA 2023 : occasionnel
+Curruca iberiae|Curruca cantillans|Sylvia cantillans;Fauvette passerinette;commun;très rare;;non;proposition
+Curruca melanocephala|Sylvia melanocephala;Fauvette mélanocéphale;commun;;;non;proposition
+Curruca communis|Sylvia communis;Fauvette grisette;commun;très rare;;non;proposition
+Leiothrix lutea;Léiothrix jaune;peu commun;;;non;proposition
+Regulus regulus;Roitelet huppé;commun;;;non;proposition
+Regulus ignicapilla;Roitelet à triple bandeau;commun;;;non;proposition
+Tichodroma muraria;Tichodrome échelette;peu commun;;;non;proposition
+Sitta europaea;Sittelle torchepot;commun;;;non;proposition
+Certhia familiaris;Grimpereau des bois;peu commun;;;non;proposition
+Certhia brachydactyla;Grimpereau des jardins;commun;;;non;proposition
+Nannus troglodytes;Troglodyte mignon;commun;;;non;proposition
+Cinclus cinclus;Cincle plongeur;commun;;;non;proposition
+Sturnus vulgaris;Étourneau sansonnet;commun;;;non;proposition
+Sturnus unicolor;Étourneau unicolore;très rare;;;non;CEN PACA 2023 : occasionnel
+Pastor roseus|Sturnus roseus;Étourneau roselin;très rare;très rare;;non;CEN PACA 2023 : occasionnel
+Turdus viscivorus;Grive draine;commun;;;non;proposition
+Turdus philomelos;Grive musicienne;commun;;;non;proposition
+Turdus iliacus;Grive mauvis;commun;;;non;proposition
+Turdus merula;Merle noir;commun;;;non;proposition
+Turdus pilaris;Grive litorne;commun;;;non;proposition
+Turdus torquatus;Merle à plastron;peu commun;;;non;proposition
+Muscicapa striata;Gobemouche gris;commun;très rare;;non;proposition
+Muscicapa tyrrhenica;Gobemouche méditerranéen;très rare;;;non;CEN PACA 2023 : occasionnel
+Cercotrichas galactotes;Agrobate roux;exceptionnel;;;non;proposition
+Erithacus rubecula;Rougegorge familier;commun;;;non;proposition
+Luscinia megarhynchos;Rossignol philomèle;commun;très rare;;non;proposition
+Luscinia svecica|Cyanecula svecica;Gorgebleue à miroir;peu commun;;;non;proposition
+Tarsiger cyanurus;Robin à flancs roux;exceptionnel;;;non;proposition
+Ficedula parva;Gobemouche nain;très rare;;;non;proposition
+Ficedula hypoleuca;Gobemouche noir;commun;très rare;;non;proposition
+Ficedula albicollis;Gobemouche à collier;très rare;très rare;;non;proposition
+Phoenicurus phoenicurus;Rougequeue à front blanc;commun;très rare;;non;proposition
+Phoenicurus ochruros;Rougequeue noir;commun;;;non;proposition
+Monticola saxatilis;Monticole de roche;peu commun;très rare;;non;proposition
+Monticola solitarius;Monticole bleu;peu commun;;;non;proposition
+Saxicola rubetra;Tarier des prés;commun;très rare;;non;proposition
+Saxicola rubicola|Saxicola torquatus;Tarier pâtre;commun;;;non;proposition
+Oenanthe oenanthe;Traquet motteux;commun;très rare;;non;proposition
+Oenanthe hispanica|Oenanthe melanoleuca;Traquet oreillard;rare;très rare;;non;proposition
+Oenanthe deserti;Traquet du désert;très rare;;;non;proposition
+Oenanthe isabellina;Traquet isabelle;exceptionnel;;;non;proposition
+Passer domesticus;Moineau domestique;commun;;;non;proposition
+Passer italiae;Moineau cisalpin;peu commun;;;non;proposition
+Passer montanus;Moineau friquet;peu commun;;;non;proposition
+Petronia petronia;Moineau soulcie;commun;;;non;proposition
+Montifringilla nivalis;Niverolle alpine;peu commun;;;non;proposition
+Prunella collaris;Accenteur alpin;peu commun;;;non;proposition
+Prunella modularis;Accenteur mouchet;commun;;;non;proposition
+Euodice malabarica;Capucin bec-de-plomb;peu commun;;;non;proposition
+Estrilda astrild;Astrild ondulé;rare;;;non;proposition
+Motacilla cinerea;Bergeronnette des ruisseaux;commun;;;non;proposition
+Motacilla flava;Bergeronnette printanière;commun;très rare;;non;proposition
+Motacilla citreola;Bergeronnette citrine;très rare;;;non;CEN PACA 2023 : occasionnel
+Motacilla alba;Bergeronnette grise;commun;;;non;proposition
+Anthus richardi;Pipit de Richard;rare;;;non;proposition
+Anthus godlewskii;Pipit de Godlewski;exceptionnel;;;non;proposition
+Anthus campestris;Pipit rousseline;commun;très rare;;non;proposition
+Anthus pratensis;Pipit farlouse;commun;;;non;proposition
+Anthus trivialis;Pipit des arbres;commun;très rare;;non;proposition
+Anthus cervinus;Pipit à gorge rousse;peu commun;très rare;;non;proposition
+Anthus hodgsoni;Pipit à dos olive;très rare;;;non;proposition
+Anthus spinoletta;Pipit spioncelle;commun;;;non;proposition
+Fringilla coelebs;Pinson des arbres;commun;;;non;proposition
+Fringilla montifringilla;Pinson du Nord;commun;;;non;proposition
+Coccothraustes coccothraustes;Grosbec casse-noyaux;commun;;;non;proposition
+Carpodacus erythrinus;Roselin cramoisi;très rare;très rare;;non;proposition
+Pyrrhula pyrrhula;Bouvreuil pivoine;commun;;;non;proposition
+Bucanetes githagineus;Roselin githagine;très rare;;;non;proposition
+Chloris chloris|Carduelis chloris;Verdier d'Europe;commun;;;non;proposition
+Linaria cannabina|Carduelis cannabina;Linotte mélodieuse;commun;;;non;proposition
+Acanthis flammea|Acanthis cabaret;Sizerin flammé;peu commun;;;non;proposition
+Loxia curvirostra;Bec-croisé des sapins;commun;;;non;proposition
+Carduelis carduelis;Chardonneret élégant;commun;;;non;proposition
+Carduelis citrinella|Serinus citrinella;Venturon montagnard;peu commun;;;non;proposition
+Serinus serinus;Serin cini;commun;;;non;proposition
+Spinus spinus|Carduelis spinus;Tarin des aulnes;commun;;;non;proposition
+Calcarius lapponicus;Plectrophane lapon;très rare;;;non;proposition
+Plectrophenax nivalis;Plectrophane des neiges;très rare;;;non;CEN PACA 2023 : occasionnel
+Emberiza calandra|Miliaria calandra;Bruant proyer;commun;;;non;proposition
+Emberiza citrinella;Bruant jaune;commun;;;non;proposition
+Emberiza leucocephalos;Bruant à calotte blanche;très rare;;;non;proposition
+Emberiza cia;Bruant fou;commun;;;non;proposition
+Emberiza hortulana;Bruant ortolan;peu commun;très rare;;non;proposition
+Emberiza cirlus;Bruant zizi;commun;;;non;proposition
+Emberiza melanocephala;Bruant mélanocéphale;très rare;;;non;proposition
+Emberiza pusilla;Bruant nain;très rare;;;non;CEN PACA 2023 : occasionnel
+Emberiza rustica;Bruant rustique;très rare;;;non;proposition
+Schoeniclus schoeniclus;Bruant des roseaux;commun;;;non;proposition
+Bombycilla garrulus;Jaseur boréal;très rare;;;non;CEN PACA 2023 : occasionnel
+Picoides tridactylus;Pic tridactyle ;exceptionnel;;;non;proposition
+Branta canadensis;Bernache du Canada;commun;;;non;proposition
+Calidris fuscicollis;Bécasseau à croupion blanc;très rare;;;non;proposition
