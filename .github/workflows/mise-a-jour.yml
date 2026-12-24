@@ -1,0 +1,47 @@
+name: Mise à jour de la page
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::rmarkdown
+            any::bslib
+            any::dplyr
+            any::leaflet
+            any::reactable
+            any::crosstalk
+            any::htmltools
+            any::httr2
+            any::jsonlite
+      - name: Fabriquer la page
+        env:
+          EBIRD_KEY: ${{ secrets.EBIRD_KEY }}
+        run: Rscript -e 'rmarkdown::render("index.Rmd", output_dir = "site")'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
