@@ -118,29 +118,42 @@ trouver_cle <- function(dossier = ".") {
 }
 
 # --- Appel à eBird -----------------------------------------------------------
-# UNE seule requête par région : la dernière observation de chaque espèce
+# DEUX requêtes par région, quel que soit le nombre d'espèces :
+#  - "recent"         : la dernière observation de chaque espèce
+#  - "recent/notable" : les observations que eBird juge remarquables dans la région,
+#                       avec les différents sites d'une même espèce
 lire_ebird <- function(cle_api, jours, region = "paca",
                        base = Sys.getenv("EBIRD_URL", "https://api.ebird.org/v2")) {
   r <- la_region(region)
-  rep <- httr2::request(base) |>
-    httr2::req_url_path_append("data", "obs", r$ebird, "recent") |>
-    httr2::req_url_query(back = jours, includeProvisional = "true", sppLocale = "fr") |>
-    httr2::req_headers_redacted("X-eBirdApiToken" = cle_api) |>
-    httr2::req_retry(max_tries = 3) |>
-    httr2::req_timeout(60) |>
-    httr2::req_error(body = \(r) if (httr2::resp_status(r) == 403)
-      "eBird refuse la clé : recopie-la depuis https://ebird.org/api/keygen") |>
-    httr2::req_perform()
-  d <- jsonlite::fromJSON(httr2::resp_body_string(rep))
+  champs <- c("sciName", "comName", "locId", "locName", "obsDt", "howMany", "lat", "lng",
+              "obsValid", "locationPrivate", "subId", "exoticCategory")
+  demander <- function(...) {
+    rep <- httr2::request(base) |>
+      httr2::req_url_path_append("data", "obs", r$ebird, "recent", ...) |>
+      httr2::req_url_query(back = jours, includeProvisional = "true", sppLocale = "fr") |>
+      httr2::req_headers_redacted("X-eBirdApiToken" = cle_api) |>
+      httr2::req_retry(max_tries = 3) |>
+      httr2::req_timeout(60) |>
+      httr2::req_error(body = \(r) if (httr2::resp_status(r) == 403)
+        "eBird refuse la clé : recopie-la depuis https://ebird.org/api/keygen") |>
+      httr2::req_perform()
+    d <- jsonlite::fromJSON(httr2::resp_body_string(rep))
+    if (!is.data.frame(d) || !nrow(d)) return(NULL)
+    for (col in c("howMany", "exoticCategory", "subId")) if (is.null(d[[col]])) d[[col]] <- NA
+    d$exoticCategory <- as.character(d$exoticCategory)
+    d$subId <- as.character(d$subId)
+    d[champs]
+  }
+  recentes <- demander()
   # On s'arrête plutôt que de publier une page vide : l'ancienne reste en ligne
-  if (!is.data.frame(d) || !nrow(d)) stop("eBird n'a renvoyé aucune observation pour ", r$nom, " (code ", r$ebird, ").")
-  for (col in c("howMany", "exoticCategory", "subId")) if (is.null(d[[col]])) d[[col]] <- NA
-  d$departement <- trouver_departement(d$lat, d$lng, lire_contours(r$departements))
-  d[c("sciName", "comName", "locName", "obsDt", "howMany", "lat", "lng",
-      "obsValid", "locationPrivate", "subId", "exoticCategory", "departement")]
+  if (is.null(recentes)) stop("eBird n'a renvoyé aucune observation pour ", r$nom, " (code ", r$ebird, ").")
+  d <- dplyr::bind_rows(recentes, demander("notable"))
+  sites <- unique(d[c("lat", "lng")])
+  sites$departement <- trouver_departement(sites$lat, sites$lng, lire_contours(r$departements))
+  dplyr::left_join(d, sites, by = c("lat", "lng"))
 }
 
-# --- Mise en forme : une ligne par espèce, la plus récente ---------------------
+# --- Mise en forme : une ligne par espèce et par site ---------------------
 # vue = "generale" : statut de base, toutes les espèces
 # vue = "hiver"    : seulement les espèces plus rares en hiver que le reste de l'année
 preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale") {
@@ -165,13 +178,11 @@ preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale"
                     match(statut_hiver, names(COULEURS)) < match(statut, names(COULEURS))) |>
       dplyr::mutate(statut = statut_hiver)
 
-  ailleurs <- obs |>
-    dplyr::distinct(espece, departement) |>
-    dplyr::summarise(departements = paste(sort(departement), collapse = ", "), .by = espece)
-
+  # une ligne par espèce et par site (la plus récente). Pour une espèce sensible,
+  # une seule par département, pour ne pas révéler le nombre de sites
   obs <- obs |>
-    dplyr::distinct(espece, .keep_all = TRUE) |>
-    dplyr::left_join(ailleurs, by = "espece") |>
+    dplyr::mutate(site = ifelse(sensible, departement, locId)) |>
+    dplyr::distinct(espece, site, .keep_all = TRUE) |>
     dplyr::mutate(
       flou = masquer_sites_prives & locationPrivate & !sensible,
       lieu = dplyr::case_when(sensible ~ "Lieu masqué (espèce sensible)",
@@ -191,8 +202,18 @@ preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale"
     dplyr::mutate(k = dplyr::row_number() - 1, .by = c(lat, lng)) |>
     dplyr::mutate(lat_carte = lat + 0.0022 * sqrt(k) * sin(k * 2.4),
                   lng_carte = lng + 0.0030 * sqrt(k) * cos(k * 2.4)) |>
-    dplyr::select(nom, sci = espece, statut, rang, date, jour, howMany, lieu, departement,
-                  departements, obsValid, subId, lat_carte, lng_carte)
+    dplyr::mutate(id = as.character(dplyr::row_number())) |>
+    dplyr::select(id, nom, sci = espece, statut, rang, date, jour, howMany, lieu, departement,
+                  sensible, obsValid, subId, lat_carte, lng_carte)
+}
+
+# Une ligne par espèce : la plus récente, avec le nombre de sites et les départements
+par_espece <- function(obs) {
+  obs |>
+    dplyr::mutate(n_sites = dplyr::n(), departements = paste(sort(unique(departement)), collapse = ", "),
+                  .by = sci) |>
+    dplyr::arrange(rang, dplyr::desc(date), as.integer(id)) |>
+    dplyr::distinct(sci, .keep_all = TRUE)
 }
 
 lien_liste <- function(id) ifelse(is.na(id), "",
