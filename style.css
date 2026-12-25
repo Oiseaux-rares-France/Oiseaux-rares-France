@@ -29,3 +29,4 @@ h2 { margin-top:2.2rem; font-size:1.45rem; }
 a.region:hover { background:#17452f; color:#fff; }
 a.region:focus-visible { outline:3px solid #e3b93c; outline-offset:2px; }
 .region.fermee { background:#fff; border-color:#cfd8d3; color:#59635e; }
+.chn { vertical-align:middle; margin:0 .3rem; }
