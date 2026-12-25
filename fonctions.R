@@ -97,6 +97,26 @@ lire_statuts <- function(fichier) {
   st[c("cle", "espece", "nom_fr", "statut", "statut_hiver", "sensible")]
 }
 
+# --- Raretés nationales : espèces à soumettre au CHN (data/chn.csv, colonne chn = oui)
+# Une seule liste pour toutes les régions. Sans ce fichier, aucun symbole n'est affiché.
+lire_chn <- function(fichier = "data/chn.csv") {
+  if (!file.exists(fichier)) return(character())
+  d <- read.csv2(fichier, fileEncoding = "UTF-8-BOM", na.strings = "", strip.white = TRUE,
+                 colClasses = "character")
+  if (!all(c("nom_sci", "chn") %in% names(d)))
+    stop("data/chn.csv doit contenir les colonnes nom_sci et chn, séparées par des points-virgules.")
+  rep <- tolower(trimws(d$chn))
+  faux <- setdiff(na.omit(rep), c("oui", "non"))
+  if (length(faux)) stop("data/chn.csv : la colonne chn n'accepte que oui, non ou vide. Trouvé : ", paste(faux, collapse = ", "))
+  oui <- strsplit(d$nom_sci[!is.na(rep) & rep == "oui"], "|", fixed = TRUE)
+  # le nom principal, et les anciens noms sauf s'ils désignent une autre espèce de la liste
+  principaux <- trimws(sub("\\|.*", "", d$nom_sci))
+  anciens <- trimws(unlist(lapply(oui, `[`, -1)))
+  unique(c(trimws(vapply(oui, `[`, "", 1)), setdiff(anciens, principaux)))
+}
+
+SVG_CHN <- '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22" width="24" height="22"><path d="M12 2.4 21.8 19.6H2.2Z" fill="#FFE94A" stroke="#E3261B" stroke-width="3" stroke-linejoin="round"/><rect x="10.8" y="7.6" width="2.4" height="6.2" rx="1.1" fill="#E3261B"/><circle cx="12" cy="16.4" r="1.4" fill="#E3261B"/></svg>'
+
 # --- Clé eBird : cle_ebird.txt, sinon .Renviron du projet, sinon variable EBIRD_KEY
 trouver_cle <- function(dossier = ".") {
   nettoyer <- function(x) gsub("[^A-Za-z0-9]", "", sub("^\\s*EBIRD_KEY\\s*=", "", x))
@@ -156,7 +176,8 @@ lire_ebird <- function(cle_api, jours, region = "paca",
 # --- Mise en forme : une ligne par espèce et par site ---------------------
 # vue = "generale" : statut de base, toutes les espèces
 # vue = "hiver"    : seulement les espèces plus rares en hiver que le reste de l'année
-preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale") {
+preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale",
+                     liste_chn = lire_chn()) {
   obs <- obs |>
     # on écarte les taxons indéterminés (sp., A/B), les hybrides et les échappés
     dplyr::filter(!grepl("/| sp\\.| x ", sub(" \\(.*", "", sub("^(\\S+ [a-z-]+) .*/.*", "\\1", sciName))),
@@ -167,6 +188,7 @@ preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale"
     dplyr::mutate(
       espece = dplyr::coalesce(espece, cle),
       nom    = dplyr::coalesce(nom_fr, comName),
+      chn    = cle %in% liste_chn | espece %in% liste_chn,
       hiver  = format(date, "%m") %in% MOIS_HIVER,
       statut = dplyr::coalesce(statut, "à classer"),
       sensible = !is.na(sensible) & sensible == "oui") |>
@@ -204,7 +226,7 @@ preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale"
                   lng_carte = lng + 0.0030 * sqrt(k) * cos(k * 2.4)) |>
     dplyr::mutate(id = as.character(dplyr::row_number())) |>
     dplyr::select(id, nom, sci = espece, statut, rang, date, jour, howMany, lieu, departement,
-                  sensible, obsValid, subId, lat_carte, lng_carte)
+                  sensible, chn, obsValid, subId, lat_carte, lng_carte)
 }
 
 # Une ligne par espèce : la plus récente, avec le nombre de sites et les départements
