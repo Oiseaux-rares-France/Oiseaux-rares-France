@@ -23,3 +23,9 @@ h2 { margin-top:2.2rem; font-size:1.45rem; }
 .boutons .nav-link.active { background:#1f5a46; color:#fff; }
 .boutons .nav-link:focus-visible { outline:3px solid #e3b93c; outline-offset:2px; }
 .tab-pane h2 { margin-top:1.4rem; }
+.regions { list-style:none; padding:0; margin:1.6rem 0 2.2rem; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:.8rem; }
+.region { display:block; height:100%; padding:.9rem 1rem; border-radius:8px; border:1px solid #1f5a46; background:#1f5a46; color:#fff; font-weight:600; font-size:1.05rem; text-decoration:none; }
+.region span { display:block; font-weight:400; font-size:.9rem; margin-top:.2rem; }
+a.region:hover { background:#17452f; color:#fff; }
+a.region:focus-visible { outline:3px solid #e3b93c; outline-offset:2px; }
+.region.fermee { background:#fff; border-color:#cfd8d3; color:#59635e; }
