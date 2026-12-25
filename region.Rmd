@@ -1,0 +1,169 @@
+---
+params:
+  region: paca
+  titre: "Oiseaux rares en PACA"
+title: "`r params$titre`"
+lang: fr
+output:
+  html_document:
+    self_contained: true
+    theme:
+      version: 5
+      bootswatch: default
+    highlight: null
+    mathjax: null
+    css: style.css
+---
+
+```{r reglages, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+Sys.setenv(TZ = "Europe/Paris")
+
+# ---- RÉGLAGES ----
+jours                <- 14     # période affichée (1 à 30 jours)
+masquer_sites_prives <- TRUE   # ne pas afficher les adresses personnelles
+statuts_carte        <- c("exceptionnel", "très rare", "rare")  # espèces montrées sur la carte
+# ------------------
+
+library(dplyr); library(leaflet); library(reactable); library(crosstalk); library(htmltools)
+source("R/fonctions.R", encoding = "UTF-8")
+
+region  <- la_region(params$region)
+zone    <- as.list(cadre(lire_contours(region$departements)))   # cadrage de la carte
+titre_rarete <- paste("Rareté", region$dans)
+
+statuts <- lire_statuts(region$statuts)
+brut    <- lire_ebird(trouver_cle(), jours, region$id)
+obs       <- preparer(brut, statuts, masquer_sites_prives)
+obs_hiver <- preparer(brut, statuts, masquer_sites_prives, vue = "hiver")
+
+badge <- function(s) span(class = "badge-statut", style = paste0("background:", COULEURS[[s]],
+  ";color:", if (s %in% c("peu commun", "commun", "rare")) "#1d2421" else "#fff"), s)
+```
+
+```{r entete}
+tagList(
+  p(a(href = "../index.html", "← Toutes les régions")),
+  p(class = "intro", sprintf(
+    "Dernière observation de chaque espèce sur %d jours, colorée selon sa rareté régionale (%s). %d espèces, mise à jour le %s.",
+    jours, region$nom, nrow(obs), format(Sys.time(), "%d/%m/%Y à %H:%M")))
+)
+```
+
+```{r vues}
+# Une vue = fiches + filtres + carte + liste. "id" distingue les deux vues.
+esc <- htmlEscape
+cacher <- colDef(show = FALSE)
+
+fiches <- function(obs) {
+  r <- filter(obs, rang <= match("rare", names(COULEURS)))
+  if (nrow(r) == 0) return(p("Aucune espèce rare signalée sur la période."))
+  div(class = "cartes", lapply(seq_len(nrow(r)), \(i) with(r[i, ], div(
+    class = "carte", style = paste0("border-color:", COULEURS[[statut]]),
+    badge(statut), h3(nom), p(class = "sci", sci),
+    p(jour, br(), lieu, br(), departement),
+    if (!isTRUE(obsValid)) p(class = "confirmer", "À confirmer"),
+    HTML(lien_liste(subId))))))
+}
+
+carte <- function(sd) {
+  leaflet(sd, height = 520, width = "100%") |>
+    addTiles() |>
+    fitBounds(zone$lng1, zone$lat1, zone$lng2, zone$lat2) |>
+    addCircleMarkers(
+      ~lng_carte, ~lat_carte, radius = ~c(10, 9, 8, 8, 6, 5)[rang],
+      fillColor = ~unname(COULEURS[statut]), fillOpacity = .92, color = "#fff", weight = 1.5, opacity = 1,
+      label = ~paste0(nom, " (", statut, ")"),
+      popup = ~paste0("<b>", esc(nom), "</b><br><i>", esc(sci), "</i><br>", statut, "<br>", jour,
+        ifelse(is.na(howMany), "", paste0(", effectif : ", howMany)), "<br>", esc(lieu),
+        ifelse(obsValid, "", "<br><b>À confirmer</b>"), "<br>", lien_liste(subId))) |>
+    addLegend("bottomright", colors = unname(COULEURS[statuts_carte]), labels = statuts_carte,
+              title = titre_rarete, opacity = 1) |>
+    # une carte cachée ne connaît pas sa taille : on la recadre à la première ouverture
+    htmlwidgets::onRender("function(el, x, zone) {
+      var carte = this, vue = el.offsetParent !== null;
+      document.addEventListener('shown.bs.tab', function() {
+        if (vue || el.offsetParent === null) return;
+        vue = true;
+        carte.invalidateSize();
+        carte.fitBounds([[zone.lat1, zone.lng1], [zone.lat2, zone.lng2]], {animate: false});
+      });
+    }", data = zone)
+}
+
+liste <- function(sd, obs) {
+  reactable(sd, searchable = TRUE, defaultPageSize = 20, highlight = TRUE, wrap = TRUE,
+    defaultSorted = list(rang = "asc", date = "desc"),
+    columns = list(
+      nom = colDef(name = "Espèce", minWidth = 170, cell = \(v, i)
+        tagList(v, div(class = "sci", obs$sci[i]))),
+      rang = colDef(name = "Rareté", minWidth = 120, align = "left", cell = \(v) badge(names(COULEURS)[v])),
+      date = colDef(name = "Date", minWidth = 110, style = list(whiteSpace = "nowrap"),
+        cell = \(v, i) obs$jour[i]),
+      howMany = colDef(name = "Effectif", minWidth = 75, na = "–"),
+      lieu = colDef(name = "Lieu", minWidth = 190, cell = \(v, i) tagList(v,
+        if (!isTRUE(obs$obsValid[i])) div(class = "confirmer", "À confirmer"))),
+      departement = colDef(name = "Département", minWidth = 140),
+      subId = colDef(name = "Source", html = TRUE, sortable = FALSE, minWidth = 110,
+                     na = "–", cell = \(v) if (is.na(v)) "–" else lien_liste(v)),
+      sci = cacher, statut = cacher, jour = cacher, departements = cacher, obsValid = cacher,
+      lat_carte = cacher, lng_carte = cacher),
+    language = reactableLang(searchPlaceholder = "Chercher une espèce, un lieu…",
+      noData = "Aucune observation", pageInfo = "{rowStart} à {rowEnd} sur {rows}",
+      pagePrevious = "Précédent", pageNext = "Suivant"))
+}
+
+vue <- function(obs, id) {
+  obs <- as.data.frame(obs)
+  sd <- SharedData$new(obs, key = ~sci, group = id)
+  # la carte ne montre que les statuts choisis, et jamais les espèces sensibles
+  sd_carte <- SharedData$new(
+    obs |> filter(!is.na(lat_carte), statut %in% statuts_carte) |> arrange(desc(rang)),
+    key = ~sci, group = id)
+  tagList(
+    h2("Raretés du moment"), fiches(obs),
+    h2("Carte et liste"),
+    div(class = "filtres",
+      filter_checkbox(paste0("statut_", id), titre_rarete, sd,
+        ~factor(statut, levels = intersect(names(COULEURS), statut)), inline = TRUE),
+      filter_select(paste0("dep_", id), "Département de la dernière observation", sd, ~departement)),
+    carte(sd_carte), liste(sd, obs))
+}
+
+bouton <- function(id, texte, actif = FALSE) tags$button(
+  class = paste("nav-link", if (actif) "active"), id = paste0("bouton-", id), type = "button",
+  role = "tab", `data-bs-toggle` = "pill", `data-bs-target` = paste0("#vue-", id),
+  `aria-controls` = paste0("vue-", id), `aria-selected` = if (actif) "true" else "false", texte)
+
+n_rares <- sum(obs$rang <= 4 & obs$statut != "à classer")
+tagList(
+  div(class = "nav nav-pills boutons", role = "tablist",
+    bouton("generale", sprintf("Raretés générales (%d)", n_rares), TRUE),
+    bouton("hiver", sprintf("Raretés d'hiver (%d)", nrow(obs_hiver)))),
+  div(class = "tab-content",
+    div(class = "tab-pane show active", id = "vue-generale", role = "tabpanel",
+      `aria-labelledby` = "bouton-generale", vue(obs, "generale")),
+    div(class = "tab-pane", id = "vue-hiver", role = "tabpanel", `aria-labelledby` = "bouton-hiver",
+      p(class = "intro", "Espèces inhabituelles à cette saison : elles sont plus rares de décembre à février ",
+        "que le reste de l'année. La couleur indique leur rareté en hiver."),
+      if (nrow(obs_hiver)) vue(obs_hiver, "hiver")
+      else p("Aucune rareté d'hiver sur la période. Cette rubrique se remplit de décembre à février.")))
+)
+```
+
+## À propos
+
+```{r pied}
+tagList(
+  p("Les statuts de rareté sont provisoires et en cours de relecture. ",
+    "« À confirmer » : observation pas encore validée par eBird. ",
+    "« À classer » : espèce absente de notre tableau régional. ",
+    "« Raretés générales » utilise le statut habituel de l'espèce, sans tenir compte de la saison."),
+  p("La carte ne montre que les espèces au statut ", paste(statuts_carte, collapse = ", "), " ; la liste générale contient toutes les espèces. ",
+    "Les points d'un même site sont légèrement écartés pour rester lisibles. ",
+    "Les espèces sensibles apparaissent dans la liste, sans lieu ni point sur la carte."),
+  p("Source des données : ",
+    a(href = "https://ebird.org", "eBird.org"), " (Cornell Lab of Ornithology), usage non commercial. ",
+    "Pour consulter ou saisir d'autres observations : ",
+    a(href = "https://www.faune-france.org", "Faune-France"), "."))
+```
