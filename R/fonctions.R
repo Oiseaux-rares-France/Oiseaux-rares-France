@@ -1,10 +1,71 @@
 # Fonctions utilisées par index.Rmd
 
-DEPARTEMENTS <- c(
-  "FR-PAC-04" = "Alpes-de-Haute-Provence", "FR-PAC-05" = "Hautes-Alpes",
-  "FR-PAC-06" = "Alpes-Maritimes",         "FR-PAC-13" = "Bouches-du-Rhône",
-  "FR-PAC-83" = "Var",                     "FR-PAC-84" = "Vaucluse"
-)
+# --- Les régions du portail ---------------------------------------------------
+# Une région est active dès que data/statuts_<id>.csv existe.
+# "ebird" : code de la région sur eBird. À vérifier avant d'activer une région, en
+# ouvrant https://ebird.org/region/<code> (surtout la Corse : FR-COR ou FR-20R).
+REGIONS <- read.csv2(text = "id;nom;dans;ebird;departements
+auvergne-rhone-alpes;Auvergne-Rhône-Alpes;en Auvergne-Rhône-Alpes;FR-ARA;01 03 07 15 26 38 42 43 63 69 73 74
+bourgogne-franche-comte;Bourgogne-Franche-Comté;en Bourgogne-Franche-Comté;FR-BFC;21 25 39 58 70 71 89 90
+bretagne;Bretagne;en Bretagne;FR-BRE;22 29 35 56
+centre-val-de-loire;Centre-Val de Loire;en Centre-Val de Loire;FR-CVL;18 28 36 37 41 45
+corse;Corse;en Corse;FR-COR;2A 2B
+grand-est;Grand Est;dans le Grand Est;FR-GES;08 10 51 52 54 55 57 67 68 88
+hauts-de-france;Hauts-de-France;dans les Hauts-de-France;FR-HDF;02 59 60 62 80
+ile-de-france;Île-de-France;en Île-de-France;FR-IDF;75 77 78 91 92 93 94 95
+normandie;Normandie;en Normandie;FR-NOR;14 27 50 61 76
+nouvelle-aquitaine;Nouvelle-Aquitaine;en Nouvelle-Aquitaine;FR-NAQ;16 17 19 23 24 33 40 47 64 79 86 87
+occitanie;Occitanie;en Occitanie;FR-OCC;09 11 12 30 31 32 34 46 48 65 66 81 82
+pays-de-la-loire;Pays de la Loire;dans les Pays de la Loire;FR-PDL;44 49 53 72 85
+paca;Provence-Alpes-Côte d'Azur;en PACA;FR-PAC;04 05 06 13 83 84", quote = "", colClasses = "character")
+
+la_region <- function(id) {
+  r <- as.list(REGIONS[REGIONS$id == id, ])
+  if (!length(r$id)) stop("Région inconnue : ", id)
+  r$departements <- strsplit(r$departements, " ")[[1]]
+  r$statuts <- fichier_statuts(id)
+  r
+}
+fichier_statuts <- function(id) file.path("data", paste0("statuts_", id, ".csv"))
+
+# --- Départements, retrouvés à partir des coordonnées (sans interroger eBird) ---
+lire_contours <- function(codes, fichier = "data/departements.json") {
+  tout <- jsonlite::fromJSON(fichier, simplifyVector = TRUE, simplifyMatrix = TRUE)
+  lapply(tout[codes], \(d) {
+    an <- if (is.list(d$anneaux)) d$anneaux else lapply(seq_len(dim(d$anneaux)[1]), \(i) d$anneaux[i, , ])
+    # un segment par ligne : x1, y1, x2, y2
+    list(nom = d$nom, seg = do.call(rbind, lapply(an, \(a) cbind(a[-nrow(a), , drop = FALSE], a[-1, , drop = FALSE]))))
+  })
+}
+
+cadre <- function(contours) {
+  s <- do.call(rbind, lapply(contours, `[[`, "seg"))
+  x <- range(s[, c(1, 3)]); y <- range(s[, c(2, 4)])
+  mx <- diff(x) * .1; my <- diff(y) * .1   # un peu resserré, pour zoomer davantage
+  c(lng1 = x[1] + mx, lat1 = y[1] + my, lng2 = x[2] - mx, lat2 = y[2] - my)
+}
+
+trouver_departement <- function(lat, lng, contours) {
+  noms <- vapply(contours, `[[`, "", "nom")
+  un <- function(y, x) {
+    if (is.na(x) || is.na(y)) return(NA_character_)
+    dedans <- vapply(contours, \(d) {
+      s <- d$seg; k <- (s[, 2] > y) != (s[, 4] > y)
+      sum(x < (s[k, 3] - s[k, 1]) * (y - s[k, 2]) / (s[k, 4] - s[k, 2]) + s[k, 1]) %% 2 == 1
+    }, TRUE)
+    if (any(dedans)) return(noms[dedans][[1]])
+    # en mer ou en bordure : département le plus proche
+    kx <- cos(y * pi / 180)
+    dist <- vapply(contours, \(d) {
+      s <- d$seg; dx <- (s[, 3] - s[, 1]) * kx; dy <- s[, 4] - s[, 2]
+      px <- (x - s[, 1]) * kx; py <- y - s[, 2]
+      t <- pmin(1, pmax(0, (px * dx + py * dy) / pmax(dx^2 + dy^2, 1e-12)))
+      min((px - t * dx)^2 + (py - t * dy)^2)
+    }, 0)
+    noms[[which.min(dist)]]
+  }
+  unname(mapply(un, lat, lng))
+}
 
 # Du plus rare au plus commun. "à classer" = absent de statuts_paca.csv
 COULEURS <- c(
@@ -28,6 +89,9 @@ lire_statuts <- function(fichier) {
   st <- st[rep(seq_len(nrow(st)), lengths(noms)), ]
   st$espece <- vapply(noms, `[`, "", 1)[match(st$nom_sci, unique(st$nom_sci))]
   st$cle <- trimws(unlist(noms))
+  # un ancien nom ("A|B" : B) devenu une espèce à part entière sur une autre ligne :
+  # c'est la ligne de l'espèce qui compte
+  st <- st[st$cle == st$espece | !st$cle %in% st$espece, ]
   doublons <- unique(st$cle[duplicated(st$cle)])
   if (length(doublons)) stop("Espèce en double : ", paste(doublons, collapse = ", "))
   st[c("cle", "espece", "nom_fr", "statut", "statut_hiver", "sensible")]
@@ -54,29 +118,26 @@ trouver_cle <- function(dossier = ".") {
 }
 
 # --- Appel à eBird -----------------------------------------------------------
-lire_ebird <- function(cle_api, jours,
+# UNE seule requête par région : la dernière observation de chaque espèce
+lire_ebird <- function(cle_api, jours, region = "paca",
                        base = Sys.getenv("EBIRD_URL", "https://api.ebird.org/v2")) {
-  un_dep <- function(code) {
-    rep <- httr2::request(base) |>
-      httr2::req_url_path_append("data", "obs", code, "recent") |>
-      httr2::req_url_query(back = jours, includeProvisional = "true", sppLocale = "fr") |>
-      httr2::req_headers_redacted("X-eBirdApiToken" = cle_api) |>
-      httr2::req_retry(max_tries = 3) |>
-      httr2::req_timeout(60) |>
-      httr2::req_error(body = \(r) if (httr2::resp_status(r) == 403)
-        "eBird refuse la clé : recopie-la depuis https://ebird.org/api/keygen") |>
-      httr2::req_perform()
-    d <- jsonlite::fromJSON(httr2::resp_body_string(rep))
-    if (!is.data.frame(d) || !nrow(d)) return(NULL)
-    for (col in c("howMany", "exoticCategory", "subId")) if (is.null(d[[col]])) d[[col]] <- NA
-    d$departement <- unname(DEPARTEMENTS[code])
-    d[c("sciName", "comName", "locName", "obsDt", "howMany", "lat", "lng",
-        "obsValid", "locationPrivate", "subId", "exoticCategory", "departement")]
-  }
-  obs <- dplyr::bind_rows(lapply(names(DEPARTEMENTS), un_dep))
+  r <- la_region(region)
+  rep <- httr2::request(base) |>
+    httr2::req_url_path_append("data", "obs", r$ebird, "recent") |>
+    httr2::req_url_query(back = jours, includeProvisional = "true", sppLocale = "fr") |>
+    httr2::req_headers_redacted("X-eBirdApiToken" = cle_api) |>
+    httr2::req_retry(max_tries = 3) |>
+    httr2::req_timeout(60) |>
+    httr2::req_error(body = \(r) if (httr2::resp_status(r) == 403)
+      "eBird refuse la clé : recopie-la depuis https://ebird.org/api/keygen") |>
+    httr2::req_perform()
+  d <- jsonlite::fromJSON(httr2::resp_body_string(rep))
   # On s'arrête plutôt que de publier une page vide : l'ancienne reste en ligne
-  if (!nrow(obs)) stop("eBird n'a renvoyé aucune observation.")
-  obs
+  if (!is.data.frame(d) || !nrow(d)) stop("eBird n'a renvoyé aucune observation pour ", r$nom, " (code ", r$ebird, ").")
+  for (col in c("howMany", "exoticCategory", "subId")) if (is.null(d[[col]])) d[[col]] <- NA
+  d$departement <- trouver_departement(d$lat, d$lng, lire_contours(r$departements))
+  d[c("sciName", "comName", "locName", "obsDt", "howMany", "lat", "lng",
+      "obsValid", "locationPrivate", "subId", "exoticCategory", "departement")]
 }
 
 # --- Mise en forme : une ligne par espèce, la plus récente ---------------------
