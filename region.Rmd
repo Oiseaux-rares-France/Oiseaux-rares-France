@@ -54,6 +54,14 @@ tagList(
 # Une vue = fiches + filtres + carte + liste. "id" distingue les deux vues.
 esc <- htmlEscape
 cacher <- colDef(show = FALSE)
+# symbole des raretés nationales (à soumettre au CHN)
+image_chn <- paste0("data:image/svg+xml,", utils::URLencode(SVG_CHN, reserved = TRUE))
+symbole <- function() tags$img(class = "chn", src = image_chn, width = 24, height = 22,
+  title = "Rareté nationale, à soumettre au CHN", alt = "Rareté nationale, à soumettre au CHN")
+texte_popup <- function(d) with(d, paste0("<b>", esc(nom), "</b><br><i>", esc(sci), "</i><br>", statut,
+  ifelse(chn, "<br><b>Rareté nationale, à soumettre au CHN</b>", ""), "<br>", jour,
+  ifelse(is.na(howMany), "", paste0(", effectif : ", howMany)), "<br>", esc(lieu),
+  ifelse(obsValid, "", "<br><b>À confirmer</b>"), "<br>", lien_liste(subId)))
 
 fiches <- function(obs) {
   # une seule case par espèce, même si elle a été vue sur plusieurs sites
@@ -61,7 +69,7 @@ fiches <- function(obs) {
   if (nrow(r) == 0) return(p("Aucune espèce rare signalée sur la période."))
   div(class = "cartes", lapply(seq_len(nrow(r)), \(i) with(r[i, ], div(
     class = "carte", style = paste0("border-color:", COULEURS[[statut]]),
-    badge(statut), h3(nom), p(class = "sci", sci),
+    badge(statut), if (chn) symbole(), h3(nom), p(class = "sci", sci),
     p(jour, br(), lieu, br(), departement),
     if (!isTRUE(obsValid)) p(class = "confirmer", "À confirmer"),
     if (n_sites > 1) p(strong(if (sensible) "Plusieurs départements" else paste("Vu sur", n_sites, "sites")),
@@ -70,28 +78,42 @@ fiches <- function(obs) {
 }
 
 carte <- function(sd) {
-  leaflet(sd, height = 520, width = "100%") |>
+  m <- leaflet(sd, height = 520, width = "100%") |>
     addTiles() |>
     fitBounds(zone$lng1, zone$lat1, zone$lng2, zone$lat2) |>
     addCircleMarkers(
       ~lng_carte, ~lat_carte, radius = ~c(10, 9, 8, 8, 6, 5)[rang],
-      fillColor = ~unname(COULEURS[statut]), fillOpacity = .92, color = "#fff", weight = 1.5, opacity = 1,
+      fillColor = ~unname(COULEURS[statut]), fillOpacity = .92, color = ~ifelse(chn, "#E3261B", "#fff"), weight = 1.5, opacity = 1,
       label = ~paste0(nom, " (", statut, ")"),
-      popup = ~paste0("<b>", esc(nom), "</b><br><i>", esc(sci), "</i><br>", statut, "<br>", jour,
-        ifelse(is.na(howMany), "", paste0(", effectif : ", howMany)), "<br>", esc(lieu),
-        ifelse(obsValid, "", "<br><b>À confirmer</b>"), "<br>", lien_liste(subId))) |>
+      popup = texte_popup(sd$origData())) |>
     addLegend("bottomright", colors = unname(COULEURS[statuts_carte]), labels = statuts_carte,
-              title = titre_rarete, opacity = 1) |>
+              title = titre_rarete, opacity = 1)
+  if (any(sd$origData()$chn))
+    m <- addControl(m, tagList(symbole(), " à soumettre au CHN"), position = "bottomleft")
+  m |>
     # une carte cachée ne connaît pas sa taille : on la recadre à la première ouverture
     htmlwidgets::onRender("function(el, x, zone) {
       var carte = this, vue = el.offsetParent !== null;
+      // rareté nationale (cercle à bord rouge) : on ajoute le symbole à côté du point,
+      // et on le retire quand un filtre masque le point
+      var icone = L.icon({iconUrl: zone.image, iconSize: [24, 22], iconAnchor: [-3, 24]});
+      function ajouter(p) {
+        if (!p.options || p.options.color !== '#E3261B' || p.symbole) return;
+        p.symbole = L.marker(p.getLatLng(), {icon: icone, alt: 'À soumettre au CHN'}).addTo(carte);
+        p.symbole.on('click', function() { p.openPopup(); });
+      }
+      carte.eachLayer(ajouter);
+      carte.on('layeradd', function(e) { ajouter(e.layer); });
+      carte.on('layerremove', function(e) {
+        if (e.layer.symbole) { carte.removeLayer(e.layer.symbole); e.layer.symbole = null; }
+      });
       document.addEventListener('shown.bs.tab', function() {
         if (vue || el.offsetParent === null) return;
         vue = true;
         carte.invalidateSize();
         carte.fitBounds([[zone.lat1, zone.lng1], [zone.lat2, zone.lng2]], {animate: false});
       });
-    }", data = zone)
+    }", data = c(zone, image = image_chn))
 }
 
 liste <- function(sd, obs) {
@@ -99,7 +121,7 @@ liste <- function(sd, obs) {
     defaultSorted = list(rang = "asc", date = "desc"),
     columns = list(
       nom = colDef(name = "Espèce", minWidth = 170, cell = \(v, i)
-        tagList(v, div(class = "sci", obs$sci[i]))),
+        tagList(v, if (obs$chn[i]) symbole(), div(class = "sci", obs$sci[i]))),
       rang = colDef(name = "Rareté", minWidth = 120, align = "left", cell = \(v) badge(names(COULEURS)[v])),
       date = colDef(name = "Date", minWidth = 110, style = list(whiteSpace = "nowrap"),
         cell = \(v, i) obs$jour[i]),
@@ -109,27 +131,37 @@ liste <- function(sd, obs) {
       departement = colDef(name = "Département", minWidth = 140),
       subId = colDef(name = "Source", html = TRUE, sortable = FALSE, minWidth = 110,
                      na = "–", cell = \(v) if (is.na(v)) "–" else lien_liste(v)),
-      id = cacher, sci = cacher, statut = cacher, jour = cacher, sensible = cacher, obsValid = cacher,
+      id = cacher, sci = cacher, statut = cacher, jour = cacher, sensible = cacher, chn = cacher, obsValid = cacher,
       lat_carte = cacher, lng_carte = cacher),
     language = reactableLang(searchPlaceholder = "Chercher une espèce, un lieu…",
       noData = "Aucune observation", pageInfo = "{rowStart} à {rowEnd} sur {rows}",
       pagePrevious = "Précédent", pageNext = "Suivant"))
 }
 
+# Menu des départements, avec un choix « Tous » en tête (celui de crosstalk ne marche pas)
+menu_departement <- function(sd, id) {
+  f <- filter_select(paste0("dep_", id), "Département", sd, ~departement, multiple = FALSE)
+  o <- jsonlite::fromJSON(as.character(f$children[[2]]$children[[2]]$children[[1]]))
+  o$items <- list(value = I(c("tous", o$items$value)), label = I(c("Tous", o$items$label)))
+  o$group <- o$group[1]
+  o$map   <- c(list(tous = I(sd$key())), lapply(o$map, \(x) I(as.character(x))))
+  f$children[[2]]$children[[2]]$children[[1]] <- HTML(jsonlite::toJSON(o, auto_unbox = TRUE))
+  f
+}
+
 vue <- function(obs, id) {
   obs <- as.data.frame(obs)
   sd <- SharedData$new(obs, key = ~id, group = id)
   # la carte ne montre que les statuts choisis, et jamais les espèces sensibles
-  sd_carte <- SharedData$new(
-    obs |> filter(!is.na(lat_carte), statut %in% statuts_carte) |> arrange(desc(rang)),
-    key = ~id, group = id)
+  pts <- obs |> filter(!is.na(lat_carte), statut %in% statuts_carte) |> arrange(desc(rang))
+  sd_carte <- SharedData$new(pts, key = ~id, group = id)
   tagList(
     h2("Raretés du moment"), fiches(obs),
     h2("Carte et observations"),
     div(class = "filtres",
       filter_checkbox(paste0("statut_", id), titre_rarete, sd,
         ~factor(statut, levels = intersect(names(COULEURS), statut)), inline = TRUE),
-      filter_select(paste0("dep_", id), "Département", sd, ~departement)),
+      menu_departement(sd, id)),
     carte(sd_carte), liste(sd, obs))
 }
 
@@ -162,6 +194,7 @@ tagList(
     "« À confirmer » : observation pas encore validée par eBird. ",
     "« À classer » : espèce absente de notre tableau régional. ",
     "« Raretés générales » utilise le statut habituel de l'espèce, sans tenir compte de la saison."),
+  p(symbole(), " Rareté nationale : l'observation est à soumettre au Comité d'homologation national (CHN)."),
   p("La carte ne montre que les espèces au statut ", paste(statuts_carte, collapse = ", "), " ; la liste générale contient toutes les espèces. ",
     "Chaque site n'apparaît qu'une fois par espèce, avec l'observation la plus récente. ",
     "Les observations multiples ne sont disponibles que pour les espèces signalées comme remarquables par eBird ; pour les autres, seule la dernière est affichée. ",
