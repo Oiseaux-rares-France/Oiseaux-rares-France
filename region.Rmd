@@ -22,6 +22,7 @@ Sys.setenv(TZ = "Europe/Paris")
 # ---- RÉGLAGES ----
 jours                <- 14     # période affichée (1 à 30 jours)
 masquer_sites_prives <- TRUE   # ne pas afficher les adresses personnelles
+opacite_gris         <- 0.55   # voile hors région : 0 = aucun, 1 = opaque
 statuts_carte        <- c("exceptionnel", "très rare", "rare")  # espèces montrées sur la carte
 # ------------------
 
@@ -31,6 +32,9 @@ source("R/fonctions.R", encoding = "UTF-8")
 region  <- la_region(params$region)
 zone    <- as.list(cadre(lire_contours(region$departements)))   # cadrage de la carte
 titre_rarete <- paste("Rareté", region$dans)
+
+# voile gris sur les autres régions et les pays voisins (sans ce fichier, pas de voile)
+masque <- if (file.exists("data/masques.json")) jsonlite::fromJSON("data/masques.json")[[region$id]]
 
 statuts <- lire_statuts(region$statuts)
 brut    <- lire_ebird(trouver_cle(), jours, region$id)
@@ -80,7 +84,10 @@ fiches <- function(obs) {
 carte <- function(sd) {
   m <- leaflet(sd, height = 520, width = "100%") |>
     addTiles() |>
-    fitBounds(zone$lng1, zone$lat1, zone$lng2, zone$lat2) |>
+    fitBounds(zone$lng1, zone$lat1, zone$lng2, zone$lat2)
+  if (!is.null(masque)) m <- addGeoJSON(m, masque, stroke = FALSE, fillColor = "#8a8f8c",
+    fillOpacity = opacite_gris, options = pathOptions(interactive = FALSE, className = "voile"))
+  m <- m |>
     addCircleMarkers(
       ~lng_carte, ~lat_carte, radius = ~c(10, 9, 8, 8, 6, 5)[rang],
       fillColor = ~unname(COULEURS[statut]), fillOpacity = .92, color = ~ifelse(chn, "#E3261B", "#fff"), weight = 1.5, opacity = 1,
