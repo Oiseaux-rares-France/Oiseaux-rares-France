@@ -4,7 +4,7 @@ Cygnus atratus;Cygne noir;peu commun;;
 Cygnus columbianus;Cygne de Bewick;rare;;
 Cygnus cygnus;Cygne chanteur;très rare;;
 Anser anser;Oie cendrée;commun;;
-Anser albifrons;Oie rieuse;rare;;
+Anser albifrons;Oie rieuse;très rare;;
 Anser fabalis|Anser serrirostris;Oie de la taïga;très rare;;
 Branta leucopsis;Bernache nonnette;rare;;
 Branta bernicla;Bernache cravant;très rare;;
@@ -162,7 +162,7 @@ Microcarbo pygmaeus|Microcarbo pygmeus;Cormoran pygmée;très rare;;
 Phalacrocorax carbo;Grand Cormoran;commun;;
 Gulosus aristotelis|Phalacrocorax aristotelis;Cormoran huppé;très rare;;
 Pelecanus onocrotalus;Pélican blanc;très rare;;
-Botaurus stellaris;Butor étoilé;rare;;oui
+Botaurus stellaris;Butor étoilé;peu commun;;
 Botaurus minutus|Ixobrychus minutus;Blongios nain;rare;très rare;oui
 Nycticorax nycticorax;Bihoreau gris;peu commun;rare;
 Ardeola ralloides;Crabier chevelu;rare;très rare;
@@ -228,7 +228,7 @@ Falco subbuteo;Faucon hobereau;commun;très rare;
 Falco biarmicus;Faucon lanier;très rare;;
 Falco cherrug;Faucon sacre;très rare;;
 Falco peregrinus;Faucon pèlerin;peu commun;;
-Psittacula krameri|Alexandrinus krameri;Perruche à collier;rare;;
+Psittacula krameri|Alexandrinus krameri;Perruche à collier;peu commun;;
 Agapornis fischeri;Inséparable de Fischer;peu commun;;
 Agapornis personatus;Inséparable masqué;peu commun;;
 Oriolus oriolus;Loriot d'Europe;commun;très rare;
