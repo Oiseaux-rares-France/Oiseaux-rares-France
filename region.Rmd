@@ -24,6 +24,11 @@ jours                <- 14     # période affichée (1 à 30 jours)
 masquer_sites_prives <- TRUE   # ne pas afficher les adresses personnelles
 opacite_gris         <- 0.55   # voile hors région : 0 = aucun, 1 = opaque
 statuts_carte        <- c("exceptionnel", "très rare", "rare")  # espèces montrées sur la carte
+# triangle « à soumettre au CHN » sur la carte, en pixels
+triangle_taille      <- 16     # largeur du triangle
+triangle_droite      <- 9      # décalage vers la droite (0 = centré, négatif = vers la gauche)
+triangle_haut        <- 8      # décalage vers le haut   (0 = centré, négatif = vers le bas)
+
 # requêtes eBird détaillées, pour montrer tous les sites des espèces rares
 max_details          <- 40     # maximum par passage pour cette région (0 = désactivé)
 pause                <- 2      # secondes entre deux requêtes
@@ -105,13 +110,13 @@ carte <- function(sd) {
     # une carte cachée ne connaît pas sa taille : on la recadre à la première ouverture
     htmlwidgets::onRender("function(el, x, zone) {
       var carte = this, vue = el.offsetParent !== null;
-      // rareté nationale (cercle à bord rouge) : on ajoute le symbole sur le point,
-      // sans qu'il intercepte les clics,
+      // rareté nationale (cercle à bord rouge) : on ajoute le symbole à côté du point,
       // et on le retire quand un filtre masque le point
-      var icone = L.icon({iconUrl: zone.image, iconSize: [15, 14], iconAnchor: [7.5, 8]});
+      var icone = L.icon({iconUrl: zone.image, iconSize: zone.taille, iconAnchor: zone.ancre});
       function ajouter(p) {
         if (!p.options || p.options.color !== '#E3261B' || p.symbole) return;
-        p.symbole = L.marker(p.getLatLng(), {icon: icone, alt: 'À soumettre au CHN', interactive: false, keyboard: false}).addTo(carte);
+        p.symbole = L.marker(p.getLatLng(), {icon: icone, alt: 'À soumettre au CHN'}).addTo(carte);
+        p.symbole.on('click', function() { p.openPopup(); });
       }
       carte.eachLayer(ajouter);
       carte.on('layeradd', function(e) { ajouter(e.layer); });
@@ -124,7 +129,9 @@ carte <- function(sd) {
         carte.invalidateSize();
         carte.fitBounds([[zone.lat1, zone.lng1], [zone.lat2, zone.lng2]], {animate: false});
       });
-    }", data = c(zone, image = image_chn))
+    }", data = c(zone, list(image = image_chn,
+      taille = triangle_taille * c(1, .92),
+      ancre  = triangle_taille * c(.5, .5) + c(-triangle_droite, triangle_haut))))
 }
 
 liste <- function(sd, obs) {
