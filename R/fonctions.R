@@ -80,10 +80,13 @@ MOIS_HIVER <- c("12", "01", "02")
 lire_statuts <- function(fichier) {
   st <- read.csv2(fichier, fileEncoding = "UTF-8-BOM", na.strings = "",
                   strip.white = TRUE)
+  st <- st[!is.na(st$nom_sci), ]                # lignes vides laissées par Excel
   valides <- setdiff(names(COULEURS), "à classer")
   faux <- setdiff(na.omit(c(st$statut, st$statut_hiver)), valides)
   if (length(faux)) stop("Statut inconnu dans le tableau : ", paste(faux, collapse = ", "))
-  if (anyNA(st$statut)) stop("Statut vide pour : ", paste(st$nom_fr[is.na(st$statut)], collapse = ", "))
+  # une case statut vide ne bloque plus tout le portail : l'espèce sort « à classer »
+  if (anyNA(st$statut)) message(basename(fichier), " : statut vide, donc « à classer » : ",
+                                paste(st$nom_fr[is.na(st$statut)], collapse = ", "))
   # "Ardea ibis|Bubulcus ibis" -> une ligne par nom scientifique
   noms <- strsplit(st$nom_sci, "|", fixed = TRUE)
   st <- st[rep(seq_len(nrow(st)), lengths(noms)), ]
@@ -138,26 +141,30 @@ trouver_cle <- function(dossier = ".") {
 }
 
 # --- Appel à eBird -----------------------------------------------------------
-# DEUX requêtes par région, quel que soit le nombre d'espèces :
+# Vue d'ensemble : DEUX requêtes par région
 #  - "recent"         : la dernière observation de chaque espèce
-#  - "recent/notable" : les observations que eBird juge remarquables dans la région,
-#                       avec les différents sites d'une même espèce
-lire_ebird <- function(cle_api, jours, region = "paca",
+#  - "recent/notable" : les observations que eBird juge remarquables
+# Puis UNE requête par espèce rare selon NOTRE tableau, mais seulement si elle a du
+# nouveau, ou si ses points n'ont pas été rechargés depuis presque un jour.
+# Les points déjà trouvés sont gardés dans memoire/<region>.rds
+lire_ebird <- function(cle_api, jours, region = "paca", statuts = NULL,
+                       max_details = 40, pause = 2, recharge_heures = 23, dossier_memoire = "memoire",
                        base = Sys.getenv("EBIRD_URL", "https://api.ebird.org/v2")) {
   r <- la_region(region)
-  champs <- c("sciName", "comName", "locId", "locName", "obsDt", "howMany", "lat", "lng",
+  pause <- as.numeric(Sys.getenv("EBIRD_PAUSE", pause))
+  champs <- c("speciesCode", "sciName", "comName", "locId", "locName", "obsDt", "howMany", "lat", "lng",
               "obsValid", "locationPrivate", "subId", "exoticCategory")
-  demander <- function(...) {
-    rep <- httr2::request(base) |>
+  demander <- function(..., essais = 3) {
+    Sys.sleep(pause)                              # on étale les requêtes
+    req <- httr2::request(base) |>
       httr2::req_url_path_append("data", "obs", r$ebird, "recent", ...) |>
       httr2::req_url_query(back = jours, includeProvisional = "true", sppLocale = "fr") |>
       httr2::req_headers_redacted("X-eBirdApiToken" = cle_api) |>
-      httr2::req_retry(max_tries = 3) |>
       httr2::req_timeout(60) |>
       httr2::req_error(body = \(r) if (httr2::resp_status(r) == 403)
-        "eBird refuse la clé : recopie-la depuis https://ebird.org/api/keygen") |>
-      httr2::req_perform()
-    d <- jsonlite::fromJSON(httr2::resp_body_string(rep))
+        "eBird refuse la clé : recopie-la depuis https://ebird.org/api/keygen")
+    if (essais > 1) req <- httr2::req_retry(req, max_tries = essais)
+    d <- jsonlite::fromJSON(httr2::resp_body_string(httr2::req_perform(req)))
     if (!is.data.frame(d) || !nrow(d)) return(NULL)
     for (col in c("howMany", "exoticCategory", "subId")) if (is.null(d[[col]])) d[[col]] <- NA
     d$exoticCategory <- as.character(d$exoticCategory)
@@ -168,17 +175,81 @@ lire_ebird <- function(cle_api, jours, region = "paca",
   # On s'arrête plutôt que de publier une page vide : l'ancienne reste en ligne
   if (is.null(recentes)) stop("eBird n'a renvoyé aucune observation pour ", r$nom, " (code ", r$ebird, ").")
   d <- dplyr::bind_rows(recentes, demander("notable"))
+  if (!is.null(statuts) && max_details > 0)
+    d <- dplyr::bind_rows(d, tous_les_points(recentes, statuts, region, jours, max_details,
+                                             recharge_heures, dossier_memoire, demander))
+  d <- d[as.Date(substr(d$obsDt, 1, 10)) >= Sys.Date() - jours, ]
   sites <- unique(d[c("lat", "lng")])
   sites$departement <- trouver_departement(sites$lat, sites$lng, lire_contours(r$departements))
   dplyr::left_join(d, sites, by = c("lat", "lng"))
 }
 
-# --- Mise en forme : une ligne par espèce et par site ---------------------
-# vue = "generale" : statut de base, toutes les espèces
-# vue = "hiver"    : seulement les espèces plus rares en hiver que le reste de l'année
-preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale",
-                     liste_chn = lire_chn()) {
-  obs <- obs |>
+# écrit dans le journal (Actions, ou onglet Render de RStudio), même pendant un Knit
+journal <- function(...) cat(..., "\n", sep = "", file = stderr())
+
+# Tous les sites des espèces rares, en réutilisant la mémoire autant que possible
+tous_les_points <- function(recentes, statuts, region, jours, max_details, recharge_heures, dossier, demander) {
+  dir.create(dossier, showWarnings = FALSE)
+  fichier <- file.path(dossier, paste0(region, ".rds"))
+  arret   <- file.path(dossier, "arret_429")      # posé quand eBird demande de ralentir
+  mem <- tryCatch(readRDS(fichier), error = \(e) NULL, warning = \(w) NULL)
+  if (!identical(mem$version, 1) || !identical(mem$jours, jours)) mem <- list(version = 1, jours = jours, especes = list())
+
+  # espèces rares (statut habituel ou d'hiver), jamais les espèces sensibles
+  rares <- classer(recentes, statuts, character()) |>
+    dplyr::mutate(rang = pmin(ifelse(statut %in% STATUTS_RARES, match(statut, STATUTS_RARES), NA),
+                              ifelse(hiver & statut_hiver %in% STATUTS_RARES, match(statut_hiver, STATUTS_RARES), NA),
+                              na.rm = TRUE)) |>
+    dplyr::filter(!is.na(rang), !sensible) |>
+    dplyr::distinct(speciesCode, .keep_all = TRUE)
+  mem$especes <- mem$especes[intersect(names(mem$especes), rares$speciesCode)]
+
+  maintenant <- as.numeric(Sys.time())
+  rares$nouveau <- as.logical(unlist(mapply(\(code, loc, quand) {
+    pts <- mem$especes[[code]]$points
+    is.null(pts) || !any(pts$locId == loc & pts$obsDt == quand)
+  }, rares$speciesCode, rares$locId, rares$obsDt)))
+  rares$age <- vapply(rares$speciesCode, \(code) {
+    maj <- mem$especes[[code]]$maj
+    if (is.null(maj)) Inf else (maintenant - maj) / 3600
+  }, 0)
+  # d'abord ce qui est nouveau, du plus rare au moins rare, puis les recharges
+  file <- rares |> dplyr::filter(nouveau | age >= recharge_heures) |>
+    dplyr::arrange(!nouveau, rang, dplyr::desc(age))
+  en_attente <- max(0, nrow(file) - max_details)
+  file <- utils::head(file, max_details)
+
+  if (file.exists(arret)) {
+    if (difftime(Sys.time(), file.mtime(arret), units = "mins") < 60) {
+      en_attente <- en_attente + nrow(file); file <- file[0, ]
+    } else unlink(arret)
+  }
+  faites <- 0; echecs <- 0
+  for (code in file$speciesCode) {
+    pts <- tryCatch(demander(code, essais = 1), error = \(e) e)
+    faites <- faites + 1
+    if (inherits(pts, "httr2_http_429")) {
+      file.create(arret); journal(region, " : eBird demande de ralentir, on garde les points en mémoire."); break
+    }
+    if (inherits(pts, "error")) {
+      echecs <- echecs + 1
+      if (echecs >= 3) { journal(region, " : 3 échecs, on garde les points en mémoire."); break }
+      next
+    }
+    vus <- dplyr::bind_rows(pts, recentes[recentes$speciesCode == code, ])
+    mem$especes[[code]] <- list(maj = maintenant, points = vus)
+  }
+  saveRDS(mem, fichier)
+  journal(sprintf("%s : %d espèces rares, %d requêtes détaillées%s", region, nrow(rares), faites,
+                  if (en_attente) paste0(", ", en_attente, " espèces en attente du prochain passage") else ""))
+  dplyr::bind_rows(lapply(mem$especes, `[[`, "points"))
+}
+
+STATUTS_RARES <- c("exceptionnel", "très rare", "rare")
+
+# Rattache chaque observation à son statut régional
+classer <- function(obs, statuts, liste_chn) {
+  obs |>
     # on écarte les taxons indéterminés (sp., A/B), les hybrides et les échappés
     dplyr::filter(!grepl("/| sp\\.| x ", sub(" \\(.*", "", sub("^(\\S+ [a-z-]+) .*/.*", "\\1", sciName))),
                   is.na(exoticCategory) | exoticCategory != "X") |>
@@ -193,10 +264,18 @@ preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale"
       statut = dplyr::coalesce(statut, "à classer"),
       sensible = !is.na(sensible) & sensible == "oui") |>
     dplyr::arrange(dplyr::desc(obsDt))
+}
+
+# --- Mise en forme : une ligne par espèce et par site ---------------------
+# vue = "generale" : statut de base, toutes les espèces
+# vue = "hiver"    : seulement les espèces plus rares en hiver que le reste de l'année
+preparer <- function(obs, statuts, masquer_sites_prives = TRUE, vue = "generale",
+                     liste_chn = lire_chn()) {
+  obs <- classer(obs, statuts, liste_chn)
 
   if (vue == "hiver")
     obs <- obs |>
-      dplyr::filter(hiver, statut_hiver %in% c("exceptionnel", "très rare", "rare"),
+      dplyr::filter(hiver, statut_hiver %in% STATUTS_RARES,
                     match(statut_hiver, names(COULEURS)) < match(statut, names(COULEURS))) |>
       dplyr::mutate(statut = statut_hiver)
 
