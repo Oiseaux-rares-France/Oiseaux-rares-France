@@ -1,8 +1,8 @@
-name: Mise à jour de la page
+name: Mise Ã  jour de la page
 on:
   schedule:
-    - cron: "17 */3 * * *"
-  workflow_dispatch:
+    - cron: "17 */3 * * *"   # toutes les 3 heures (heure UTC)
+  workflow_dispatch:          # bouton Â« Run workflow Â»
   push:
     branches: [main]
 permissions:
@@ -36,11 +36,26 @@ jobs:
             any::htmltools
             any::httr2
             any::jsonlite
+      # mÃ©moire des points dÃ©jÃ  trouvÃ©s, pour Ã©conomiser les requÃªtes eBird
+      - uses: actions/cache/restore@v6
+        with:
+          path: memoire
+          key: memoire-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: memoire-
       - name: Fabriquer la page
         env:
           EBIRD_KEY: ${{ secrets.EBIRD_KEY }}
         run: Rscript -e 'rmarkdown::render("index.Rmd", output_dir = "site")'
+      - uses: actions/cache/save@v6
+        if: always() && hashFiles('memoire/**') != ''
+        with:
+          path: memoire
+          key: memoire-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploiement
+        uses: actions/deploy-pages@v4
         with:
           path: site
       - id: deploiement
