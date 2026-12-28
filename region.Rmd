@@ -24,6 +24,10 @@ jours                <- 14     # période affichée (1 à 30 jours)
 masquer_sites_prives <- TRUE   # ne pas afficher les adresses personnelles
 opacite_gris         <- 0.55   # voile hors région : 0 = aucun, 1 = opaque
 statuts_carte        <- c("exceptionnel", "très rare", "rare")  # espèces montrées sur la carte
+# requêtes eBird détaillées, pour montrer tous les sites des espèces rares
+max_details          <- 40     # maximum par passage pour cette région (0 = désactivé)
+pause                <- 2      # secondes entre deux requêtes
+recharge_heures      <- 23     # chaque espèce rare est rechargée au moins une fois par jour
 # ------------------
 
 library(dplyr); library(leaflet); library(reactable); library(crosstalk); library(htmltools)
@@ -37,7 +41,7 @@ titre_rarete <- paste("Rareté", region$dans)
 masque <- if (file.exists("data/masques.json")) jsonlite::fromJSON("data/masques.json")[[region$id]]
 
 statuts <- lire_statuts(region$statuts)
-brut    <- lire_ebird(trouver_cle(), jours, region$id)
+brut    <- lire_ebird(trouver_cle(), jours, region$id, statuts, max_details, pause, recharge_heures)
 obs       <- preparer(brut, statuts, masquer_sites_prives)
 obs_hiver <- preparer(brut, statuts, masquer_sites_prives, vue = "hiver")
 
@@ -204,7 +208,7 @@ tagList(
   p(symbole(), " Rareté nationale : l'observation est à soumettre au Comité d'homologation national (CHN)."),
   p("La carte ne montre que les espèces au statut ", paste(statuts_carte, collapse = ", "), " ; la liste générale contient toutes les espèces. ",
     "Chaque site n'apparaît qu'une fois par espèce, avec l'observation la plus récente. ",
-    "Les observations multiples ne sont disponibles que pour les espèces signalées comme remarquables par eBird ; pour les autres, seule la dernière est affichée. ",
+    "Tous les sites récents sont recherchés pour les espèces rares, très rares et exceptionnelles, y compris les raretés d'hiver ; pour les autres, en général, seule la dernière observation est affichée. ",
     "Les points d'un même site sont légèrement écartés pour rester lisibles. ",
     "Les espèces sensibles apparaissent dans la liste, sans lieu ni point sur la carte."),
   p("Source des données : ",
