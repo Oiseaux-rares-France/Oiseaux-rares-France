@@ -93,7 +93,7 @@ carte <- function(sd) {
     fillOpacity = opacite_gris, options = pathOptions(interactive = FALSE, className = "voile"))
   m <- m |>
     addCircleMarkers(
-      ~lng_carte, ~lat_carte, radius = ~c(10, 9, 8, 8, 6, 5)[rang],
+      ~lng_carte, ~lat_carte, radius = ~ifelse(chn, 13, c(10, 9, 8, 8, 6, 5)[rang]),
       fillColor = ~unname(COULEURS[statut]), fillOpacity = .92, color = ~ifelse(chn, "#E3261B", "#fff"), weight = 1.5, opacity = 1,
       label = ~paste0(nom, " (", statut, ")"),
       popup = texte_popup(sd$origData())) |>
@@ -105,9 +105,9 @@ carte <- function(sd) {
     # une carte cachée ne connaît pas sa taille : on la recadre à la première ouverture
     htmlwidgets::onRender("function(el, x, zone) {
       var carte = this, vue = el.offsetParent !== null;
-      // rareté nationale (cercle à bord rouge) : on ajoute le symbole à côté du point,
+      // rareté nationale (cercle à bord rouge) : on ajoute le symbole sur le point,
       // et on le retire quand un filtre masque le point
-      var icone = L.icon({iconUrl: zone.image, iconSize: [24, 22], iconAnchor: [-3, 24]});
+      var icone = L.icon({iconUrl: zone.image, iconSize: [18, 17], iconAnchor: [9, 10]});
       function ajouter(p) {
         if (!p.options || p.options.color !== '#E3261B' || p.symbole) return;
         p.symbole = L.marker(p.getLatLng(), {icon: icone, alt: 'À soumettre au CHN'}).addTo(carte);
