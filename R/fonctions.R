@@ -100,7 +100,9 @@ lire_statuts <- function(fichier) {
   st[c("cle", "espece", "nom_fr", "statut", "statut_hiver", "sensible")]
 }
 
-# --- Raretés nationales : espèces à soumettre au CHN (data/chn.csv, colonne chn = oui)
+# --- Raretés nationales : espèces à soumettre au CHN
+# L'alerte s'affiche pour : chn = oui dans data/chn.csv, OU statut "exceptionnel" dans la région.
+# Écris chn = non pour qu'une espèce n'ait jamais l'alerte, même si elle est "exceptionnel".
 # Une seule liste pour toutes les régions. Sans ce fichier, aucun symbole n'est affiché.
 lire_chn <- function(fichier = "data/chn.csv") {
   if (!file.exists(fichier)) return(character())
@@ -111,11 +113,14 @@ lire_chn <- function(fichier = "data/chn.csv") {
   rep <- tolower(trimws(d$chn))
   faux <- setdiff(na.omit(rep), c("oui", "non"))
   if (length(faux)) stop("data/chn.csv : la colonne chn n'accepte que oui, non ou vide. Trouvé : ", paste(faux, collapse = ", "))
-  oui <- strsplit(d$nom_sci[!is.na(rep) & rep == "oui"], "|", fixed = TRUE)
   # le nom principal, et les anciens noms sauf s'ils désignent une autre espèce de la liste
   principaux <- trimws(sub("\\|.*", "", d$nom_sci))
-  anciens <- trimws(unlist(lapply(oui, `[`, -1)))
-  unique(c(trimws(vapply(oui, `[`, "", 1)), setdiff(anciens, principaux)))
+  noms <- function(reponse) {
+    l <- strsplit(d$nom_sci[!is.na(rep) & rep == reponse], "|", fixed = TRUE)
+    anciens <- trimws(unlist(lapply(l, `[`, -1)))
+    unique(c(trimws(vapply(l, `[`, "", 1)), setdiff(anciens, principaux)))
+  }
+  structure(noms("oui"), jamais = noms("non"))
 }
 
 SVG_CHN <- '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22" width="24" height="22"><path d="M12 2.4 21.8 19.6H2.2Z" fill="#FFE94A" stroke="#E3261B" stroke-width="3" stroke-linejoin="round"/><rect x="10.8" y="7.6" width="2.4" height="6.2" rx="1.1" fill="#E3261B"/><circle cx="12" cy="16.4" r="1.4" fill="#E3261B"/></svg>'
@@ -259,9 +264,10 @@ classer <- function(obs, statuts, liste_chn) {
     dplyr::mutate(
       espece = dplyr::coalesce(espece, cle),
       nom    = dplyr::coalesce(nom_fr, comName),
-      chn    = cle %in% liste_chn | espece %in% liste_chn,
       hiver  = format(date, "%m") %in% MOIS_HIVER,
       statut = dplyr::coalesce(statut, "à classer"),
+      chn    = (cle %in% liste_chn | espece %in% liste_chn | statut == "exceptionnel") &
+        !(cle %in% attr(liste_chn, "jamais") | espece %in% attr(liste_chn, "jamais")),
       sensible = !is.na(sensible) & sensible == "oui") |>
     dplyr::arrange(dplyr::desc(obsDt))
 }
