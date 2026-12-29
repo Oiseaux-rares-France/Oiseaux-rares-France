@@ -1,128 +1,128 @@
 ﻿nom_sci;nom_fr;chn
 Oxyura leucocephala;Erismature à tête blanche;oui
-Oxyura jamaicensis;Erismature rousse;
-Cygnus olor;Cygne tuberculé;
-Cygnus atratus;Cygne noir;
-Cygnus columbianus;Cygne de Bewick;
-Cygnus cygnus;Cygne chanteur;
-Branta bernicla;Bernache cravant;
-Branta bernicla nigricans;Bernache cravant du Pacifique;
-Branta bernicla bernicla;Bernache cravant à ventre sombre;
-Branta bernicla hrota;Bernache cravant à ventre pâle;
+Oxyura jamaicensis;Erismature rousse;non
+Cygnus olor;Cygne tuberculé;non
+Cygnus atratus;Cygne noir;non
+Cygnus columbianus;Cygne de Bewick;non
+Cygnus cygnus;Cygne chanteur;non
+Branta bernicla;Bernache cravant;non
+Branta bernicla nigricans;Bernache cravant du Pacifique;non
+Branta bernicla bernicla;Bernache cravant à ventre sombre;non
+Branta bernicla hrota;Bernache cravant à ventre pâle;non
 Branta ruficollis;Bernache à cou roux;oui
-Branta canadensis;Bernache du Canada;
-Branta leucopsis;Bernache nonnette;
+Branta canadensis;Bernache du Canada;non
+Branta leucopsis;Bernache nonnette;non
 Anser caerulescens;Oie des neiges;oui
-Anser anser;Oie cendrée;
+Anser anser;Oie cendrée;non
 Anser erythropus;Oie naine;oui
-Anser albifrons;Oie rieuse;
-Anser albifrons flavirostris;Oie rieuse du Groenland;
-Anser serrirostris;Oie de toundra;
+Anser albifrons;Oie rieuse;non
+Anser albifrons flavirostris;Oie rieuse du Groenland;oui
+Anser serrirostris;Oie de toundra;non
 Anser brachyrhynchus;Oie à bec court;oui
 Anser fabalis;Oie de taïga;oui
-Aix galericulata;Canard mandarin;
-Alopochen aegyptiaca;Ouette d'Egypte;
-Tadorna tadorna;Tadorne de Belon;
-Tadorna ferruginea;Tadorne casarca;
-Clangula hyemalis;Harelde boréale;
+Aix galericulata;Canard mandarin;non
+Alopochen aegyptiaca;Ouette d'Egypte;non
+Tadorna tadorna;Tadorne de Belon;non
+Tadorna ferruginea;Tadorne casarca;non
+Clangula hyemalis;Harelde boréale;non
 Polysticta stelleri;Eider de Steller;oui
 Somateria spectabilis;Eider à tête grise;oui
-Somateria mollissima;Eider à duvet;
-Melanitta nigra;Macreuse noire;
+Somateria mollissima;Eider à duvet;non
+Melanitta nigra;Macreuse noire;non
 Melanitta americana;Macreuse à bec jaune;oui
 Melanitta perspicillata;Macreuse à front blanc;oui
-Melanitta fusca;Macreuse brune;
+Melanitta fusca;Macreuse brune;non
 Melanitta stejnegeri;Macreuse de Sibérie;oui
 Bucephala albeola;Garrot albéole;oui
-Bucephala clangula;Garrot à œil d'or;
-Mergellus albellus;Harle piette;
-Mergus serrator;Harle huppé;
-Mergus merganser;Harle bièvre;
+Bucephala clangula;Garrot à œil d'or;non
+Mergellus albellus;Harle piette;non
+Mergus serrator;Harle huppé;non
+Mergus merganser;Harle bièvre;non
 Marmaronetta angustirostris;Sarcelle marbrée;oui
-Netta rufina;Nette rousse;
-Aythya nyroca;Fuligule nyroca;
-Aythya ferina;Fuligule milouin;
-Aythya collaris;Fuligule à bec cerclé;
-Aythya fuligula;Fuligule morillon;
+Netta rufina;Nette rousse;non
+Aythya nyroca;Fuligule nyroca;non
+Aythya ferina;Fuligule milouin;non
+Aythya collaris;Fuligule à bec cerclé;non
+Aythya fuligula;Fuligule morillon;non
 Aythya affinis;Fuligule à tête noire;oui
-Aythya marila;Fuligule milouinan;
+Aythya marila;Fuligule milouinan;non
 Sibirionetta formosa;Sarcelle élégante;oui
-Spatula querquedula;Sarcelle d'été;
+Spatula querquedula;Sarcelle d'été;non
 Spatula discors;Sarcelle à ailes bleues;oui
-Spatula clypeata;Canard souchet;
-Mareca strepera;Canard chipeau;
-Mareca penelope;Canard siffleur;
+Spatula clypeata;Canard souchet;non
+Mareca strepera;Canard chipeau;non
+Mareca penelope;Canard siffleur;non
 Mareca americana;Canard à front blanc;oui
-Anas platyrhynchos;Canard colvert;
-Anas rubripes;Canard noir;
-Anas acuta;Canard pilet;
-Anas crecca;Sarcelle d'hiver;
+Anas platyrhynchos;Canard colvert;non
+Anas rubripes;Canard noir;non
+Anas acuta;Canard pilet;non
+Anas crecca;Sarcelle d'hiver;non
 Anas crecca carolinensis;Sarcelle à ailes vertes;oui
-Callipepla californica;Colin de Californie;
-Tetrastes bonasia;Gélinotte des bois;
-Lagopus muta;Lagopède alpin;
-Tetrao urogallus;Grand Tétras;
-Lyrurus tetrix;Tétras lyre;
-Perdix perdix;Perdrix grise;
-Perdix perdix hispaniensis;Perdrix grise des Pyrénées;
-Syrmaticus reevesii;Faisan vénéré;
-Phasianus colchicus;Faisan de Colchide;
-Coturnix coturnix;Caille des blés;
-Alectoris rufa;Perdrix rouge;
-Alectoris graeca;Perdrix bartavelle;
+Callipepla californica;Colin de Californie;non
+Tetrastes bonasia;Gélinotte des bois;non
+Lagopus muta;Lagopède alpin;non
+Tetrao urogallus;Grand Tétras;non
+Lyrurus tetrix;Tétras lyre;non
+Perdix perdix;Perdrix grise;non
+Perdix perdix hispaniensis;Perdrix grise des Pyrénées;non
+Syrmaticus reevesii;Faisan vénéré;non
+Phasianus colchicus;Faisan de Colchide;non
+Coturnix coturnix;Caille des blés;non
+Alectoris rufa;Perdrix rouge;non
+Alectoris graeca;Perdrix bartavelle;non
 Phoeniconaias minor;Flamant nain;oui
-Phoenicopterus roseus;Flamant rose;
-Tachybaptus ruficollis;Grèbe castagneux;
+Phoenicopterus roseus;Flamant rose;non
+Tachybaptus ruficollis;Grèbe castagneux;non
 Podilymbus podiceps;Grèbe à bec bigarré;oui
-Podiceps auritus;Grèbe esclavon;
-Podiceps grisegena;Grèbe jougris;
-Podiceps cristatus;Grèbe huppé;
-Podiceps nigricollis;Grèbe à cou noir;
+Podiceps auritus;Grèbe esclavon;non
+Podiceps grisegena;Grèbe jougris;non
+Podiceps cristatus;Grèbe huppé;non
+Podiceps nigricollis;Grèbe à cou noir;non
 Otis tarda;Outarde barbue;oui
 Chlamydotis macqueenii;Outarde de Macqueen;oui
-Tetrax tetrax;Outarde canepetière;
-Clamator glandarius;Coucou geai;
+Tetrax tetrax;Outarde canepetière;non
+Clamator glandarius;Coucou geai;non
 Coccyzus americanus;Coulicou à bec jaune;oui
 Coccyzus erythropthalmus;Coulicou à bec noir;oui
-Cuculus canorus;Coucou gris;
+Cuculus canorus;Coucou gris;non
 Syrrhaptes paradoxus;Syrrhapte paradoxal;oui
-Pterocles alchata;Ganga cata;
+Pterocles alchata;Ganga cata;non
 Streptopelia orientalis;Tourterelle orientale;oui
-Streptopelia turtur;Tourterelle des bois;
-Streptopelia decaocto;Tourterelle turque;
-Columba palumbus;Pigeon ramier;
-Columba livia;Pigeon biset;
-Columba oenas;Pigeon colombin;
+Streptopelia turtur;Tourterelle des bois;non
+Streptopelia decaocto;Tourterelle turque;non
+Columba palumbus;Pigeon ramier;non
+Columba livia;Pigeon biset;non
+Columba oenas;Pigeon colombin;non
 Antigone canadensis;Grue du Canada;oui
 Grus virgo;Grue demoiselle;oui
-Grus grus;Grue cendrée;
-Rallus aquaticus;Râle d'eau;
+Grus grus;Grue cendrée;non
+Rallus aquaticus;Râle d'eau;non
 Crex crex;Râle des genêts;oui
 Porzana carolina;Marouette de Caroline;oui
-Porzana porzana;Marouette ponctuée;
-Paragallinula angulata;Gallinule africaine;
-Gallinula chloropus;Gallinule poule-d'eau;
-Fulica atra;Foulque macroule;
-Fulica cristata;Foulque caronculée;
+Porzana porzana;Marouette ponctuée;non
+Paragallinula angulata;Gallinule africaine;oui
+Gallinula chloropus;Gallinule poule-d'eau;non
+Fulica atra;Foulque macroule;non
+Fulica cristata;Foulque caronculée;oui
 Porphyrio alleni;Talève d'Allen;oui
 Porphyrio martinica;Talève violacée;oui
-Porphyrio porphyrio;Talève sultane;
-Zapornia parva;Marouette poussin;
+Porphyrio porphyrio;Talève sultane;non
+Zapornia parva;Marouette poussin;non
 Zapornia pusilla;Marouette de Baillon;oui
-Burhinus oedicnemus;Œdicnème criard;
-Recurvirostra avosetta;Avocette élégante;
-Himantopus himantopus;Echasse blanche;
-Haematopus ostralegus;Huîtrier pie;
-Pluvialis squatarola;Pluvier argenté;
-Pluvialis apricaria;Pluvier doré;
+Burhinus oedicnemus;Œdicnème criard;non
+Recurvirostra avosetta;Avocette élégante;non
+Himantopus himantopus;Echasse blanche;non
+Haematopus ostralegus;Huîtrier pie;non
+Pluvialis squatarola;Pluvier argenté;non
+Pluvialis apricaria;Pluvier doré;non
 Pluvialis dominica;Pluvier bronzé;oui
 Pluvialis fulva;Pluvier fauve;oui
-Eudromias morinellus;Pluvier guignard;
+Eudromias morinellus;Pluvier guignard;non
 Charadrius vociferus;Gravelot kildir;oui
-Charadrius hiaticula;Grand Gravelot;
+Charadrius hiaticula;Grand Gravelot;non
 Charadrius semipalmatus;Gravelot semipalmé;oui
-Thinornis dubius;Petit Gravelot;
-Vanellus vanellus;Vanneau huppé;
+Thinornis dubius;Petit Gravelot;non
+Vanellus vanellus;Vanneau huppé;non
 Vanellus cinereus;Vanneau à tête grise;oui
 Vanellus gregarius;Vanneau sociable;oui
 Vanellus leucurus;Vanneau à queue blanche;oui
@@ -130,499 +130,499 @@ Anarhynchus asiaticus;Gravelot asiatique;oui
 Anarhynchus atrifrons;Gravelot tibétain;oui
 Anarhynchus leschenaultii;Gravelot de Leschenault;oui
 Anarhynchus pecuarius;Gravelot pâtre;oui
-Anarhynchus alexandrinus;Gravelot à collier interrompu;
+Anarhynchus alexandrinus;Gravelot à collier interrompu;non
 Bartramia longicauda;Bartramie des champs;oui
 Numenius hudsonicus;Courlis hudsonien;oui
-Numenius phaeopus;Courlis corlieu;
+Numenius phaeopus;Courlis corlieu;non
 Numenius tenuirostris;Courlis à bec grêle;oui
-Numenius arquata;Courlis cendré;
-Limosa lapponica;Barge rousse;
-Limosa limosa;Barge à queue noire;
+Numenius arquata;Courlis cendré;non
+Limosa lapponica;Barge rousse;non
+Limosa limosa;Barge à queue noire;non
 Limnodromus scolopaceus;Bécassin à long bec;oui
 Limnodromus griseus;Bécassin à bec court;oui
-Lymnocryptes minimus;Bécassine sourde;
+Lymnocryptes minimus;Bécassine sourde;non
 Scolopax minor;Bécasse d'Amérique;oui
-Scolopax rusticola;Bécasse des bois;
+Scolopax rusticola;Bécasse des bois;non
 Gallinago media;Bécassine double;oui
 Gallinago delicata;Bécassine de Wilson;oui
-Gallinago gallinago;Bécassine des marais;
+Gallinago gallinago;Bécassine des marais;non
 Xenus cinereus;Chevalier bargette;oui
-Actitis hypoleucos;Chevalier guignette;
+Actitis hypoleucos;Chevalier guignette;non
 Actitis macularius;Chevalier grivelé;oui
 Phalaropus tricolor;Phalarope de Wilson;oui
-Phalaropus fulicarius;Phalarope à bec large;
-Phalaropus lobatus;Phalarope à bec étroit;
-Tringa ochropus;Chevalier culblanc;
+Phalaropus fulicarius;Phalarope à bec large;non
+Phalaropus lobatus;Phalarope à bec étroit;non
+Tringa ochropus;Chevalier culblanc;non
 Tringa solitaria;Chevalier solitaire;oui
 Tringa brevipes;Chevalier de Sibérie;oui
-Tringa stagnatilis;Chevalier stagnatile;
-Tringa glareola;Chevalier sylvain;
-Tringa totanus;Chevalier gambette;
+Tringa stagnatilis;Chevalier stagnatile;non
+Tringa glareola;Chevalier sylvain;non
+Tringa totanus;Chevalier gambette;non
 Tringa flavipes;Chevalier à pattes jaunes;oui
 Tringa semipalmata;Chevalier semipalmé;oui
-Tringa erythropus;Chevalier arlequin;
-Tringa nebularia;Chevalier aboyeur;
+Tringa erythropus;Chevalier arlequin;non
+Tringa nebularia;Chevalier aboyeur;non
 Tringa melanoleuca;Chevalier criard;oui
-Arenaria interpres;Tournepierre à collier;
-Calidris canutus;Bécasseau maubèche;
-Calidris pugnax;Combattant varié;
+Arenaria interpres;Tournepierre à collier;non
+Calidris canutus;Bécasseau maubèche;non
+Calidris pugnax;Combattant varié;non
 Calidris acuminata;Bécasseau à queue pointue;oui
-Calidris falcinellus;Bécasseau falcinelle;
-Calidris ferruginea;Bécasseau cocorli;
+Calidris falcinellus;Bécasseau falcinelle;non
+Calidris ferruginea;Bécasseau cocorli;non
 Calidris himantopus;Bécasseau à échasses;oui
 Calidris ruficollis;Bécasseau à cou roux;oui
-Calidris temminckii;Bécasseau de Temminck;
+Calidris temminckii;Bécasseau de Temminck;non
 Calidris subminuta;Bécasseau à longs doigts;oui
 Calidris subruficollis;Bécasseau rousset;oui
-Calidris alba;Bécasseau sanderling;
-Calidris alpina;Bécasseau variable;
-Calidris maritima;Bécasseau violet;
+Calidris alba;Bécasseau sanderling;non
+Calidris alpina;Bécasseau variable;non
+Calidris maritima;Bécasseau violet;non
 Calidris bairdii;Bécasseau de Baird;oui
-Calidris melanotos;Bécasseau tacheté;
+Calidris melanotos;Bécasseau tacheté;non
 Calidris pusilla;Bécasseau semipalmé;oui
 Calidris mauri;Bécasseau d'Alaska;oui
-Calidris minuta;Bécasseau minute;
+Calidris minuta;Bécasseau minute;non
 Calidris minutilla;Bécasseau minuscule;oui
 Calidris fuscicollis;Bécasseau de Bonaparte;oui
 Cursorius cursor;Courvite isabelle;oui
 Glareola maldivarum;Glaréole orientale;oui
 Glareola nordmanni;Glaréole à ailes noires;oui
-Glareola pratincola;Glaréole à collier;
-Stercorarius parasiticus;Labbe parasite;
-Stercorarius longicaudus;Labbe à longue queue;
-Stercorarius pomarinus;Labbe pomarin;
-Stercorarius skua;Grand Labbe;
+Glareola pratincola;Glaréole à collier;non
+Stercorarius parasiticus;Labbe parasite;non
+Stercorarius longicaudus;Labbe à longue queue;non
+Stercorarius pomarinus;Labbe pomarin;non
+Stercorarius skua;Grand Labbe;non
 Stercorarius maccormicki;Labbe de McCormick;oui
-Fratercula arctica;Macareux moine;
+Fratercula arctica;Macareux moine;non
 Cepphus grylle;Guillemot à miroir;oui
-Alca torda;Pingouin torda;
-Alle alle;Mergule nain;
+Alca torda;Pingouin torda;non
+Alle alle;Mergule nain;non
 Uria lomvia;Guillemot de Brünnich;oui
-Uria aalge;Guillemot de Troïl;
+Uria aalge;Guillemot de Troïl;non
 Onychoprion fuscatus;Sterne fuligineuse;oui
 Onychoprion anaethetus;Sterne bridée;oui
-Sternula albifrons;Sterne naine;
-Hydroprogne caspia;Sterne caspienne;
-Gelochelidon nilotica;Sterne hansel;
-Chlidonias hybrida;Guifette moustac;
-Chlidonias leucopterus;Guifette leucoptère;
-Chlidonias niger;Guifette noire;
-Thalasseus sandvicensis;Sterne caugek;
+Sternula albifrons;Sterne naine;non
+Hydroprogne caspia;Sterne caspienne;non
+Gelochelidon nilotica;Sterne hansel;non
+Chlidonias hybrida;Guifette moustac;non
+Chlidonias leucopterus;Guifette leucoptère;non
+Chlidonias niger;Guifette noire;non
+Thalasseus sandvicensis;Sterne caugek;non
 Thalasseus elegans;Sterne élégante;oui
 Thalasseus maximus;Sterne royale;oui
 Thalasseus albididorsalis;Sterne africaine;oui
 Thalasseus bengalensis;Sterne voyageuse;oui
 Sterna forsteri;Sterne de Forster;oui
-Sterna paradisaea;Sterne arctique;
-Sterna hirundo;Sterne pierregarin;
-Sterna dougallii;Sterne de Dougall;
-Hydrocoloeus minutus;Mouette pygmée;
+Sterna paradisaea;Sterne arctique;non
+Sterna hirundo;Sterne pierregarin;non
+Sterna dougallii;Sterne de Dougall;non
+Hydrocoloeus minutus;Mouette pygmée;non
 Rhodostethia rosea;Mouette de Ross;oui
-Rissa tridactyla;Mouette tridactyle;
-Xema sabini;Mouette de Sabine;
+Rissa tridactyla;Mouette tridactyle;non
+Xema sabini;Mouette de Sabine;non
 Pagophila eburnea;Mouette blanche;oui
-Chroicocephalus genei;Goéland railleur;
+Chroicocephalus genei;Goéland railleur;non
 Chroicocephalus philadelphia;Mouette de Bonaparte;oui
-Chroicocephalus ridibundus;Mouette rieuse;
+Chroicocephalus ridibundus;Mouette rieuse;non
 Leucophaeus atricilla;Mouette atricille;oui
 Leucophaeus pipixcan;Mouette de Franklin;oui
 Ichthyaetus ichthyaetus;Goéland ichthyaète;oui
-Ichthyaetus audouinii;Goéland d'Audouin;
-Ichthyaetus melanocephalus;Mouette mélanocéphale;
-Larus delawarensis;Goéland à bec cerclé;
-Larus canus;Goéland cendré;
-Larus cachinnans;Goéland pontique;
+Ichthyaetus audouinii;Goéland d'Audouin;non
+Ichthyaetus melanocephalus;Mouette mélanocéphale;non
+Larus delawarensis;Goéland à bec cerclé;non
+Larus canus;Goéland cendré;non
+Larus cachinnans;Goéland pontique;non
 Larus dominicanus;Goéland dominicain;oui
 Larus smithsonianus;Goéland d'Amérique;oui
 Larus vegae;Goéland de la Véga;oui
-Larus argentatus;Goéland argenté;
-Larus michahellis;Goéland leucophée;
-Larus marinus;Goéland marin;
-Larus hyperboreus;Goéland bourgmestre;
-Larus fuscus;Goéland brun;
+Larus argentatus;Goéland argenté;non
+Larus michahellis;Goéland leucophée;non
+Larus marinus;Goéland marin;non
+Larus hyperboreus;Goéland bourgmestre;non
+Larus fuscus;Goéland brun;non
 Larus fuscus fuscus;Goéland de la Baltique;oui
-Larus glaucoides;Goéland à ailes blanches;
+Larus glaucoides;Goéland à ailes blanches;non
 Larus glaucoides kumlieni;Goéland de Kumlien;oui
-Gavia stellata;Plongeon catmarin;
-Gavia immer;Plongeon imbrin;
+Gavia stellata;Plongeon catmarin;non
+Gavia immer;Plongeon imbrin;non
 Gavia adamsii;Plongeon à bec blanc;oui
-Gavia arctica;Plongeon arctique;
+Gavia arctica;Plongeon arctique;non
 Thalassarche chlororhynchos;Albatros à bec jaune;oui
 Thalassarche melanophris;Albatros à sourcils noirs;oui
-Oceanites oceanicus;Océanite de Wilson;
-Hydrobates pelagicus;Océanite tempête;
+Oceanites oceanicus;Océanite de Wilson;non
+Hydrobates pelagicus;Océanite tempête;non
 Hydrobates castro;Océanite de Castro;oui
 Hydrobates monorhis;Océanite de Swinhoe;oui
-Hydrobates leucorhous;Océanite culblanc;
+Hydrobates leucorhous;Océanite culblanc;non
 Macronectes giganteus|Macronectes halli;Fulmar géant / de Hall;oui
-Fulmarus glacialis;Fulmar boréal;
-Calonectris diomedea;Puffin de Scopoli;
-Calonectris borealis;Puffin cendré;
+Fulmarus glacialis;Fulmar boréal;non
+Calonectris diomedea;Puffin de Scopoli;non
+Calonectris borealis;Puffin cendré;non
 Ardenna tenuirostris;Puffin à bec grêle;oui
-Ardenna grisea;Puffin fuligineux;
-Ardenna gravis;Puffin majeur;
-Puffinus puffinus;Puffin des Anglais;
-Puffinus yelkouan;Puffin yelkouan;
-Puffinus mauretanicus;Puffin des Baléares;
+Ardenna grisea;Puffin fuligineux;non
+Ardenna gravis;Puffin majeur;non
+Puffinus puffinus;Puffin des Anglais;non
+Puffinus yelkouan;Puffin yelkouan;non
+Puffinus mauretanicus;Puffin des Baléares;non
 Puffinus baroli;Puffin de Macaronésie;oui
 Pterodroma feae|Pterodroma deserta|Pterodroma desertas;Pétrel gongon / P. des Desertas;oui
-Ciconia nigra;Cigogne noire;
-Ciconia ciconia;Cigogne blanche;
+Ciconia nigra;Cigogne noire;non
+Ciconia ciconia;Cigogne blanche;non
 Fregata magnificens;Frégate superbe;oui
-Morus bassanus;Fou de Bassan;
+Morus bassanus;Fou de Bassan;non
 Sula sula;Fou à pieds rouges;oui
 Sula leucogaster;Fou brun;oui
 Sula dactylatra;Fou masqué;oui
-Microcarbo pygmaeus;Cormoran pygmée;
-Gulosus aristotelis;Cormoran huppé;
-Gulosus aristotelis desmarestii;Cormoran de Desmarest;
+Microcarbo pygmaeus;Cormoran pygmée;non
+Gulosus aristotelis;Cormoran huppé;non
+Gulosus aristotelis desmarestii;Cormoran de Desmarest;non
 Nannopterum auritum;Cormoran à aigrettes;oui
-Phalacrocorax carbo;Grand Cormoran;
-Plegadis falcinellus;Ibis falcinelle;
-Platalea leucorodia;Spatule blanche;
-Threskiornis aethiopicus;Ibis sacré;
+Phalacrocorax carbo;Grand Cormoran;non
+Plegadis falcinellus;Ibis falcinelle;non
+Platalea leucorodia;Spatule blanche;non
+Threskiornis aethiopicus;Ibis sacré;non
 Pelecanus onocrotalus;Pélican blanc;oui
 Pelecanus crispus;Pélican frisé;oui
-Botaurus stellaris;Butor étoilé;
+Botaurus stellaris;Butor étoilé;non
 Botaurus sturmii;Blongios de Sturm;oui
-Botaurus minutus;Blongios nain;
+Botaurus minutus;Blongios nain;non
 Egretta gularis;Aigrette des récifs;oui
-Egretta garzetta;Aigrette garzette;
-Nycticorax nycticorax;Bihoreau gris;
+Egretta garzetta;Aigrette garzette;non
+Nycticorax nycticorax;Bihoreau gris;non
 Butorides virescens;Héron vert;oui
-Ardeola ralloides;Crabier chevelu;
-Ardea alba;Grande Aigrette;
-Ardea ibis;Héron garde-bœufs;
-Ardea purpurea;Héron pourpré;
+Ardeola ralloides;Crabier chevelu;non
+Ardea alba;Grande Aigrette;non
+Ardea ibis;Héron garde-bœufs;non
+Ardea purpurea;Héron pourpré;non
 Ardea melanocephala;Héron mélanocéphale;oui
-Ardea cinerea;Héron cendré;
+Ardea cinerea;Héron cendré;non
 Ardea herodias;Grand Héron;oui
 Chordeiles minor;Engoulevent d’Amérique;oui
 Caprimulgus ruficollis;Engoulevent à collier roux;oui
-Caprimulgus europaeus;Engoulevent d'Europe;
+Caprimulgus europaeus;Engoulevent d'Europe;non
 Chaetura pelagica;Martinet ramoneur;oui
-Tachymarptis melba;Martinet à ventre blanc;
+Tachymarptis melba;Martinet à ventre blanc;non
 Apus caffer;Martinet cafre;oui
 Apus affinis;Martinet des maisons;oui
-Apus apus;Martinet noir;
-Apus pallidus;Martinet pâle;
-Tyto alba;Effraie des clochers;
-Aegolius funereus;Chouette de Tengmalm;
-Athene noctua;Chevêche d'Athéna;
+Apus apus;Martinet noir;non
+Apus pallidus;Martinet pâle;non
+Tyto alba;Effraie des clochers;non
+Aegolius funereus;Chouette de Tengmalm;non
+Athene noctua;Chevêche d'Athéna;non
 Surnia ulula;Chouette épervière;oui
-Glaucidium passerinum;Chevêchette d'Europe;
-Otus scops;Petit-duc scops;
-Asio flammeus;Hibou des marais;
-Asio otus;Hibou moyen-duc;
+Glaucidium passerinum;Chevêchette d'Europe;non
+Otus scops;Petit-duc scops;non
+Asio flammeus;Hibou des marais;non
+Asio otus;Hibou moyen-duc;non
 Bubo scandiacus;Harfang des neiges;oui
-Bubo bubo;Grand-duc d'Europe;
-Strix aluco;Chouette hulotte;
-Pandion haliaetus;Balbuzard pêcheur;
-Elanus caeruleus;Elanion blanc;
-Gypaetus barbatus;Gypaète barbu;
-Neophron percnopterus;Vautour percnoptère;
-Pernis apivorus;Bondrée apivore;
-Aegypius monachus;Vautour moine;
+Bubo bubo;Grand-duc d'Europe;non
+Strix aluco;Chouette hulotte;non
+Pandion haliaetus;Balbuzard pêcheur;non
+Elanus caeruleus;Elanion blanc;non
+Gypaetus barbatus;Gypaète barbu;non
+Neophron percnopterus;Vautour percnoptère;non
+Pernis apivorus;Bondrée apivore;non
+Aegypius monachus;Vautour moine;non
 Torgos tracheliotos;Vautour oricou;oui
-Gyps fulvus;Vautour fauve;
+Gyps fulvus;Vautour fauve;non
 Gyps rueppelli;Vautour de Rüppell;oui
-Circaetus gallicus;Circaète Jean-le-blanc;
+Circaetus gallicus;Circaète Jean-le-blanc;non
 Clanga clanga;Aigle criard;oui
 Clanga pomarina;Aigle pomarin;oui
-Hieraaetus pennatus;Aigle botté;
+Hieraaetus pennatus;Aigle botté;non
 Aquila nipalensis;Aigle des steppes;oui
 Aquila heliaca;Aigle impérial;oui
 Aquila adalberti;Aigle ibérique;oui
-Aquila chrysaetos;Aigle royal;
-Aquila fasciata;Aigle de Bonelli;
-Accipiter nisus;Epervier d'Europe;
-Astur gentilis;Autour des palombes;
-Circus macrourus;Busard pâle;
-Circus cyaneus;Busard Saint-Martin;
+Aquila chrysaetos;Aigle royal;non
+Aquila fasciata;Aigle de Bonelli;non
+Accipiter nisus;Epervier d'Europe;non
+Astur gentilis;Autour des palombes;non
+Circus macrourus;Busard pâle;non
+Circus cyaneus;Busard Saint-Martin;non
 Circus hudsonius;Busard d'Amérique;oui
-Circus pygargus;Busard cendré;
-Circus aeruginosus;Busard des roseaux;
-Milvus milvus;Milan royal;
-Milvus migrans;Milan noir;
-Haliaeetus albicilla;Pygargue à queue blanche;
-Buteo lagopus;Buse pattue;
-Buteo buteo;Buse variable;
+Circus pygargus;Busard cendré;non
+Circus aeruginosus;Busard des roseaux;non
+Milvus milvus;Milan royal;non
+Milvus migrans;Milan noir;non
+Haliaeetus albicilla;Pygargue à queue blanche;non
+Buteo lagopus;Buse pattue;non
+Buteo buteo;Buse variable;non
 Buteo buteo vulpinus;Buse des steppes;oui
 Buteo rufinus;Buse féroce;oui
-Upupa epops;Huppe fasciée;
-Coracias garrulus;Rollier d'Europe;
-Merops apiaster;Guêpier d'Europe;
+Upupa epops;Huppe fasciée;non
+Coracias garrulus;Rollier d'Europe;non
+Merops apiaster;Guêpier d'Europe;non
 Merops persicus;Guêpier de Perse;oui
-Alcedo atthis;Martin-pêcheur d'Europe;
-Jynx torquilla;Torcol fourmilier;
-Picus canus;Pic cendré;
-Picus sharpei;Pic de Sharpe;
-Picus viridis;Pic vert;
-Dryocopus martius;Pic noir;
-Picoides tridactylus;Pic tridactyle;
-Dendrocoptes medius;Pic mar;
-Dendrocopos leucotos;Pic à dos blanc;
-Dendrocopos major;Pic épeiche;
-Dryobates minor;Pic épeichette;
-Falco naumanni;Faucon crécerellette;
-Falco tinnunculus;Faucon crécerelle;
-Falco vespertinus;Faucon kobez;
-Falco columbarius;Faucon émerillon;
-Falco eleonorae;Faucon d'Éléonore;
+Alcedo atthis;Martin-pêcheur d'Europe;non
+Jynx torquilla;Torcol fourmilier;non
+Picus canus;Pic cendré;non
+Picus sharpei;Pic de Sharpe;non
+Picus viridis;Pic vert;non
+Dryocopus martius;Pic noir;non
+Picoides tridactylus;Pic tridactyle;non
+Dendrocoptes medius;Pic mar;non
+Dendrocopos leucotos;Pic à dos blanc;non
+Dendrocopos major;Pic épeiche;non
+Dryobates minor;Pic épeichette;non
+Falco naumanni;Faucon crécerellette;non
+Falco tinnunculus;Faucon crécerelle;non
+Falco vespertinus;Faucon kobez;non
+Falco columbarius;Faucon émerillon;non
+Falco eleonorae;Faucon d'Éléonore;non
 Falco concolor;Faucon concolore;oui
-Falco subbuteo;Faucon hobereau;
-Falco peregrinus;Faucon pèlerin;
+Falco subbuteo;Faucon hobereau;non
+Falco peregrinus;Faucon pèlerin;non
 Falco biarmicus;Faucon lanier;oui
 Falco rusticolus;Faucon gerfaut;oui
 Falco cherrug;Faucon sacre;oui
-Psittacula krameri;Perruche à collier;
+Psittacula krameri;Perruche à collier;non
 Vireo olivaceus;Viréo à œil rouge;oui
-Oriolus oriolus;Loriot d'Europe;
-Lanius excubitor;Pie-grièche grise;
+Oriolus oriolus;Loriot d'Europe;non
+Lanius excubitor;Pie-grièche grise;non
 Lanius pallidirostris;Pie-grièche des steppes;oui
-Lanius meridionalis;Pie-grièche méridionale;
+Lanius meridionalis;Pie-grièche méridionale;non
 Lanius nubicus;Pie-grièche masquée;oui
 Lanius minor;Pie-grièche à poitrine rose;oui
-Lanius senator;Pie-grièche à tête rousse;
+Lanius senator;Pie-grièche à tête rousse;non
 Lanius isabellinus;Pie-grièche isabelle;oui
 L. i. isabellinus;Pie-grièche de Daourie;oui
-Lanius collurio;Pie-grièche écorcheur;
+Lanius collurio;Pie-grièche écorcheur;non
 Lanius phoenicuroides;Pie-grièche du Turkestan;oui
 Lanius cristatus;Pie-grièche brune;oui
-Pyrrhocorax graculus;Chocard à bec jaune;
-Pyrrhocorax pyrrhocorax;Crave à bec rouge;
-Garrulus glandarius;Geai des chênes;
-Pica pica;Pie bavarde;
-Nucifraga caryocatactes;Cassenoix moucheté;
+Pyrrhocorax graculus;Chocard à bec jaune;non
+Pyrrhocorax pyrrhocorax;Crave à bec rouge;non
+Garrulus glandarius;Geai des chênes;non
+Pica pica;Pie bavarde;non
+Nucifraga caryocatactes;Cassenoix moucheté;non
 Coloeus dauuricus;Choucas de Daourie;oui
-Coloeus monedula|Corvus monedula;Choucas des tours;
-C. m. soemmerringii;Choucas des tours oriental;
-Corvus frugilegus;Corbeau freux;
-Corvus corax;Grand Corbeau;
-Corvus corone;Corneille noire;
-Corvus cornix;Corneille mantelée;
-Corvus cornix sharpii;Corneille de Corse;
-Remiz pendulinus;Rémiz penduline;
+Coloeus monedula|Corvus monedula;Choucas des tours;non
+C. m. soemmerringii;Choucas des tours oriental;non
+Corvus frugilegus;Corbeau freux;non
+Corvus corax;Grand Corbeau;non
+Corvus corone;Corneille noire;non
+Corvus cornix;Corneille mantelée;non
+Corvus cornix sharpii;Corneille de Corse;non
+Remiz pendulinus;Rémiz penduline;non
 Cyanistes cyanus;Mésange azurée;oui
-Cyanistes caeruleus;Mésange bleue;
-Parus major;Mésange charbonnière;
-Periparus ater;Mésange noire;
-Lophophanes cristatus;Mésange huppée;
-Poecile palustris;Mésange nonnette;
-Poecile montanus;Mésange boréale;
-Poecile montanus montanus;Mésange alpestre;
-Poecile montanus salicarius;Mésange des saules;
-Panurus biarmicus;Panure à moustaches;
+Cyanistes caeruleus;Mésange bleue;non
+Parus major;Mésange charbonnière;non
+Periparus ater;Mésange noire;non
+Lophophanes cristatus;Mésange huppée;non
+Poecile palustris;Mésange nonnette;non
+Poecile montanus;Mésange boréale;non
+Poecile montanus montanus;Mésange alpestre;non
+Poecile montanus salicarius;Mésange des saules;non
+Panurus biarmicus;Panure à moustaches;non
 Ammomanes cinctura;Ammomane élégante;oui
-Lullula arborea;Alouette lulu;
-Alauda arvensis;Alouette des champs;
-Galerida theklae;Cochevis de Thékla;
-Galerida cristata;Cochevis huppé;
-Eremophila alpestris;Alouette haussecol;
-Calandrella brachydactyla;Alouette calandrelle;
+Lullula arborea;Alouette lulu;non
+Alauda arvensis;Alouette des champs;non
+Galerida theklae;Cochevis de Thékla;non
+Galerida cristata;Cochevis huppé;non
+Eremophila alpestris;Alouette haussecol;non
+Calandrella brachydactyla;Alouette calandrelle;non
 Melanocorypha bimaculata;Alouette monticole;oui
-Melanocorypha calandra;Alouette calandre;
+Melanocorypha calandra;Alouette calandre;non
 Chersophilus duponti;Sirli de Dupont;oui
 Alaudala rufescens|Alaudala heinei;Alouette pispolette / Alouette du Turkestan;oui
-Cisticola juncidis;Cisticole des joncs;
-Hippolais icterina;Hypolaïs ictérine;
-Hippolais polyglotta;Hypolaïs polyglotte;
+Cisticola juncidis;Cisticole des joncs;non
+Hippolais icterina;Hypolaïs ictérine;non
+Hippolais polyglotta;Hypolaïs polyglotte;non
 Iduna caligata;Hypolaïs bottée;oui
 Iduna rama;Hypolaïs rama;oui
 Iduna pallida;Hypolaïs pâle;oui
 Iduna opaca;Hypolaïs obscure;oui
-Acrocephalus schoenobaenus;Phragmite des joncs;
-Acrocephalus paludicola;Phragmite aquatique;
-Acrocephalus melanopogon;Lusciniole à moustaches;
+Acrocephalus schoenobaenus;Phragmite des joncs;non
+Acrocephalus paludicola;Phragmite aquatique;non
+Acrocephalus melanopogon;Lusciniole à moustaches;non
 Acrocephalus agricola;Rousserolle isabelle;oui
 Acrocephalus dumetorum;Rousserolle des buissons;oui
-Acrocephalus palustris;Rousserolle verderolle;
-Acrocephalus scirpaceus;Rousserolle effarvatte;
-Acrocephalus arundinaceus;Rousserolle turdoïde;
+Acrocephalus palustris;Rousserolle verderolle;non
+Acrocephalus scirpaceus;Rousserolle effarvatte;non
+Acrocephalus arundinaceus;Rousserolle turdoïde;non
 Helopsaltes fasciolatus;Locustelle fasciée;oui
 Helopsaltes certhiola;Locustelle de Pallas;oui
 Locustella lanceolata;Locustelle lancéolée;oui
 Locustella fluviatilis;Locustelle fluviatile;oui
-Locustella luscinioides;Locustelle luscinioïde;
-Locustella naevia;Locustelle tachetée;
-Riparia riparia;Hirondelle de rivage;
+Locustella luscinioides;Locustelle luscinioïde;non
+Locustella naevia;Locustelle tachetée;non
+Riparia riparia;Hirondelle de rivage;non
 Riparia paludicola;Hirondelle paludicole;oui
-Ptyonoprogne rupestris;Hirondelle de rochers;
-Hirundo rustica;Hirondelle rustique;
-Delichon urbicum;Hirondelle de fenêtre;
-Cecropis rufula;Hirondelle rousseline;
+Ptyonoprogne rupestris;Hirondelle de rochers;non
+Hirundo rustica;Hirondelle rustique;non
+Delichon urbicum;Hirondelle de fenêtre;non
+Cecropis rufula;Hirondelle rousseline;non
 Petrochelidon pyrrhonota;Hirondelle à front blanc;oui
-Aegithalos caudatus;Orite à longue queue;
-Cettia cetti;Bouscarle de Cetti;
-Phylloscopus sibilatrix;Pouillot siffleur;
-Phylloscopus bonelli;Pouillot de Bonelli;
+Aegithalos caudatus;Orite à longue queue;non
+Cettia cetti;Bouscarle de Cetti;non
+Phylloscopus sibilatrix;Pouillot siffleur;non
+Phylloscopus bonelli;Pouillot de Bonelli;non
 Phylloscopus orientalis;Pouillot oriental;oui
-Phylloscopus inornatus;Pouillot à grands sourcils;
+Phylloscopus inornatus;Pouillot à grands sourcils;non
 Phylloscopus humei;Pouillot de Hume;oui
 Phylloscopus proregulus;Pouillot de Pallas;oui
 Phylloscopus schwarzi;Pouillot de Schwarz;oui
 Phylloscopus fuscatus;Pouillot brun;oui
-Phylloscopus trochilus;Pouillot fitis;
-Phylloscopus ibericus;Pouillot ibérique;
-Phylloscopus collybita;Pouillot véloce;
-P. c. tristis;Pouillot de Sibérie;
+Phylloscopus trochilus;Pouillot fitis;non
+Phylloscopus ibericus;Pouillot ibérique;non
+Phylloscopus collybita;Pouillot véloce;non
+P. c. tristis;Pouillot de Sibérie;non
 Phylloscopus coronatus;Pouillot de Temminck;oui
 Phylloscopus plumbeitarsus;Pouillot à pattes sombres;oui
 Phylloscopus trochiloides;Pouillot verdâtre;oui
 Phylloscopus borealis;Pouillot boréal;oui
-Sylvia borin;Fauvette des jardins;
-Sylvia atricapilla;Fauvette à tête noire;
+Sylvia borin;Fauvette des jardins;non
+Sylvia atricapilla;Fauvette à tête noire;non
 Curruca nisoria;Fauvette épervière;oui
-Curruca curruca;Fauvette babillarde;
+Curruca curruca;Fauvette babillarde;non
 Curruca curruca halimodendri / Curruca curruca minula;Fauvette babillarde / Fauvette minule;oui
-Curruca hortensis;Fauvette orphée;
+Curruca hortensis;Fauvette orphée;non
 Curruca nana;Fauvette naine;oui
 Curruca deserticola;Fauvette de l'Atlas;oui
-Curruca communis;Fauvette grisette;
-Curruca conspicillata;Fauvette à lunettes;
-Curruca sarda;Fauvette sarde;
-Curruca undata;Fauvette pitchou;
+Curruca communis;Fauvette grisette;non
+Curruca conspicillata;Fauvette à lunettes;non
+Curruca sarda;Fauvette sarde;non
+Curruca undata;Fauvette pitchou;non
 Curruca ruppeli;Fauvette de Rüppell;oui
-Curruca melanocephala;Fauvette mélanocéphale;
-Curruca subalpina;Fauvette de Moltoni;
-Curruca iberiae;Fauvette passerinette;
+Curruca melanocephala;Fauvette mélanocéphale;non
+Curruca subalpina;Fauvette de Moltoni;non
+Curruca iberiae;Fauvette passerinette;non
 Curruca cantillans;Fauvette des Balkans;oui
-Leiothrix lutea;Léiothrix jaune;
-Bombycilla garrulus;Jaseur boréal;
-Regulus ignicapilla;Roitelet à triple bandeau;
-Regulus regulus;Roitelet huppé;
-Tichodroma muraria;Tichodrome échelette;
-Sitta whiteheadi;Sittelle corse;
-Sitta europaea;Sittelle torchepot;
-Certhia familiaris;Grimpereau des bois;
-Certhia brachydactyla;Grimpereau des jardins;
-Nannus troglodytes;Troglodyte mignon;
-Sturnus unicolor;Étourneau unicolore;
-Sturnus vulgaris;Étourneau sansonnet;
-Pastor roseus;Étourneau roselin;
-Cinclus cinclus;Cincle plongeur;
+Leiothrix lutea;Léiothrix jaune;non
+Bombycilla garrulus;Jaseur boréal;non
+Regulus ignicapilla;Roitelet à triple bandeau;non
+Regulus regulus;Roitelet huppé;non
+Tichodroma muraria;Tichodrome échelette;non
+Sitta whiteheadi;Sittelle corse;non
+Sitta europaea;Sittelle torchepot;non
+Certhia familiaris;Grimpereau des bois;non
+Certhia brachydactyla;Grimpereau des jardins;non
+Nannus troglodytes;Troglodyte mignon;non
+Sturnus unicolor;Étourneau unicolore;non
+Sturnus vulgaris;Étourneau sansonnet;non
+Pastor roseus;Étourneau roselin;non
+Cinclus cinclus;Cincle plongeur;non
 Zoothera aurea;Grive dorée;oui
 Catharus ustulatus;Grive à dos olive;oui
 Catharus minimus;Grive à joues grises;oui
 Geokichla sibirica;Grive de Sibérie;oui
-Turdus viscivorus;Grive draine;
-Turdus philomelos;Grive musicienne;
-Turdus iliacus;Grive mauvis;
-Turdus merula;Merle noir;
-Turdus pilaris;Grive litorne;
-Turdus torquatus;Merle à plastron;
+Turdus viscivorus;Grive draine;non
+Turdus philomelos;Grive musicienne;non
+Turdus iliacus;Grive mauvis;non
+Turdus merula;Merle noir;non
+Turdus pilaris;Grive litorne;non
+Turdus torquatus;Merle à plastron;non
 Turdus ruficollis;Grive à gorge rousse;oui
 Turdus atrogularis;Grive à gorge noire;oui
 Turdus naumanni;Grive de Naumann;oui
 Turdus eunomus;Grive à ailes rousses;oui
 Turdus obscurus;Grive obscure;oui
 Cercotrichas galactotes;Agrobate roux;oui
-Muscicapa striata;Gobemouche gris;
-Erithacus rubecula;Rougegorge familier;
+Muscicapa striata;Gobemouche gris;non
+Erithacus rubecula;Rougegorge familier;non
 Luscinia luscinia;Rossignol progné;oui
-Luscinia megarhynchos;Rossignol philomèle;
-Luscinia svecica;Gorgebleue à miroir;
-Luscinia svecica svecica;Gorgebleue à miroir roux;
-Luscinia svecica namnetum;Gorgebleue de Nantes;
-Luscinia svecica cyanecula;Gorgebleue à miroir blanc;
-Ficedula parva;Gobemouche nain;
+Luscinia megarhynchos;Rossignol philomèle;non
+Luscinia svecica;Gorgebleue à miroir;non
+Luscinia svecica svecica;Gorgebleue à miroir roux;non
+Luscinia svecica namnetum;Gorgebleue de Nantes;non
+Luscinia svecica cyanecula;Gorgebleue à miroir blanc;non
+Ficedula parva;Gobemouche nain;non
 Ficedula semitorquata;Gobemouche à demi-collier;oui
-Ficedula albicollis;Gobemouche à collier;
-Ficedula hypoleuca;Gobemouche noir;
+Ficedula albicollis;Gobemouche à collier;non
+Ficedula hypoleuca;Gobemouche noir;non
 Tarsiger cyanurus;Robin à flancs roux;oui
-Phoenicurus ochruros;Rougequeue noir;
+Phoenicurus ochruros;Rougequeue noir;non
 Phoenicurus moussieri;Rougequeue de Moussier;oui
-Phoenicurus phoenicurus;Rougequeue à front blanc;
-Monticola saxatilis;Monticole de roche;
-Monticola solitarius;Monticole bleu;
-Saxicola rubetra;Tarier des prés;
+Phoenicurus phoenicurus;Rougequeue à front blanc;non
+Monticola saxatilis;Monticole de roche;non
+Monticola solitarius;Monticole bleu;non
+Saxicola rubetra;Tarier des prés;non
 Saxicola maurus;Tarier de Sibérie;oui
 Saxicola maurus variegatus;Tarier de la Caspienne;oui
-Saxicola rubicola;Tarier pâtre;
+Saxicola rubicola;Tarier pâtre;non
 Oenanthe deserti;Traquet du désert;oui
-Oenanthe hispanica;Traquet oreillard;
+Oenanthe hispanica;Traquet oreillard;non
 Oenanthe pleschanka;Traquet pie;oui
 Oenanthe melanoleuca;Traquet noir et blanc;oui
 Oenanthe seebohmi;Traquet de Seebohm;oui
-Oenanthe oenanthe;Traquet motteux;
+Oenanthe oenanthe;Traquet motteux;non
 Oenanthe isabellina;Traquet isabelle;oui
 Oenanthe xanthoprymna;Traquet kurde;oui
 Oenanthe leucura;Traquet rieur;oui
 Oenanthe leucopyga;Traquet à tête blanche;oui
-Euodice malabarica;Capucin bec-de-plomb;
-Prunella collaris;Accenteur alpin;
+Euodice malabarica;Capucin bec-de-plomb;non
+Prunella collaris;Accenteur alpin;non
 Prunella atrogularis;Accenteur à gorge noire;oui
-Prunella modularis;Accenteur mouchet;
-Petronia petronia;Moineau soulcie;
-Montifringilla nivalis;Niverolle alpine;
-Passer montanus;Moineau friquet;
+Prunella modularis;Accenteur mouchet;non
+Petronia petronia;Moineau soulcie;non
+Montifringilla nivalis;Niverolle alpine;non
+Passer montanus;Moineau friquet;non
 Passer hispaniolensis;Moineau espagnol;oui
-Passer italiae;Moineau cisalpin;
-Passer domesticus;Moineau domestique;
-Motacilla cinerea;Bergeronnette des ruisseaux;
-Motacilla flava;Bergeronnette printanière;
-Motacilla flava flavissima;Bergeronnette flavéole;
-Motacilla flava iberiae;Bergeronnette ibérique;
-Motacilla flava cinereocapilla;Bergeronnette d’Italie;
+Passer italiae;Moineau cisalpin;non
+Passer domesticus;Moineau domestique;non
+Motacilla cinerea;Bergeronnette des ruisseaux;non
+Motacilla flava;Bergeronnette printanière;non
+Motacilla flava flavissima;Bergeronnette flavéole;non
+Motacilla flava iberiae;Bergeronnette ibérique;non
+Motacilla flava cinereocapilla;Bergeronnette d’Italie;non
 Motacilla flava feldegg;Bergeronnette des Balkans;oui
-Motacilla flava thunbergi;Bergeronnette nordique;
+Motacilla flava thunbergi;Bergeronnette nordique;non
 Motacilla citreola;Bergeronnette citrine;oui
 Motacilla tschutschensis;Bergeronnette orientale;oui
-Motacilla alba;Bergeronnette grise;
-M. a. yarrellii;Bergeronnette de Yarrell;
+Motacilla alba;Bergeronnette grise;non
+M. a. yarrellii;Bergeronnette de Yarrell;non
 Anthus godlewskii;Pipit de Godlewski;oui
-Anthus campestris;Pipit rousseline;
-Anthus richardi;Pipit de Richard;
+Anthus campestris;Pipit rousseline;non
+Anthus richardi;Pipit de Richard;non
 Anthus gustavi;Pipit de la Petchora;oui
-Anthus trivialis;Pipit des arbres;
+Anthus trivialis;Pipit des arbres;non
 Anthus hodgsoni;Pipit à dos olive;oui
-Anthus cervinus;Pipit à gorge rousse;
+Anthus cervinus;Pipit à gorge rousse;non
 Anthus japonicus;Pipit de Sibérie;oui
 Anthus rubescens;Pipit farlousane;oui
-Anthus pratensis;Pipit farlouse;
-Anthus petrosus;Pipit maritime;
-Anthus spinoletta;Pipit spioncelle;
-Fringilla montifringilla;Pinson du Nord;
+Anthus pratensis;Pipit farlouse;non
+Anthus petrosus;Pipit maritime;non
+Anthus spinoletta;Pipit spioncelle;non
+Fringilla montifringilla;Pinson du Nord;non
 Fringilla spodiogenys;Pinson africain;oui
-Fringilla coelebs;Pinson des arbres;
-Coccothraustes coccothraustes;Grosbec casse-noyaux;
+Fringilla coelebs;Pinson des arbres;non
+Coccothraustes coccothraustes;Grosbec casse-noyaux;non
 Carpodacus erythrinus;Roselin cramoisi;oui
 Pinicola enucleator;Durbec des sapins;oui
-Pyrrhula pyrrhula;Bouvreuil pivoine;
+Pyrrhula pyrrhula;Bouvreuil pivoine;non
 Bucanetes githagineus;Roselin githagine;oui
-Chloris chloris;Verdier d'Europe;
+Chloris chloris;Verdier d'Europe;non
 Linaria flavirostris;Linotte à bec jaune;oui
-Linaria cannabina;Linotte mélodieuse;
-Acanthis flammea;Sizerin flammé;
-Acanthis flammea cabaret;Sizerin cabaret;
+Linaria cannabina;Linotte mélodieuse;non
+Acanthis flammea;Sizerin flammé;non
+Acanthis flammea cabaret;Sizerin cabaret;non
 Acanthis flammea exilipes;Sizerin blanchâtre;oui
 Acanthis flammea hornemanni;Sizerin blanchâtre;oui
 Loxia leucoptera;Bec-croisé bifascié;oui
 Loxia pytyopsittacus;Bec-croisé perroquet;oui
-Loxia curvirostra;Bec-croisé des sapins;
-Carduelis citrinella;Venturon montagnard;
-Carduelis corsicana;Venturon corse;
-Carduelis carduelis;Chardonneret élégant;
-Serinus serinus;Serin cini;
-Spinus spinus;Tarin des aulnes;
-Plectrophenax nivalis;Bruant des neiges;
-Calcarius lapponicus;Bruant lapon;
-Schoeniclus schoeniclus;Bruant des roseaux;
+Loxia curvirostra;Bec-croisé des sapins;non
+Carduelis citrinella;Venturon montagnard;non
+Carduelis corsicana;Venturon corse;non
+Carduelis carduelis;Chardonneret élégant;non
+Serinus serinus;Serin cini;non
+Spinus spinus;Tarin des aulnes;non
+Plectrophenax nivalis;Bruant des neiges;non
+Calcarius lapponicus;Bruant lapon;non
+Schoeniclus schoeniclus;Bruant des roseaux;non
 Emberiza chrysophrys|Schoeniclus chrysophrys;Bruant à sourcils jaunes;oui
 Emberiza rutila|Schoeniclus rutilus;Bruant roux;oui
 Emberiza aureola|Schoeniclus aureolus;Bruant auréole;oui
-Emberiza pusilla|Schoeniclus pusillus;Bruant nain;
+Emberiza pusilla|Schoeniclus pusillus;Bruant nain;non
 Emberiza rustica|Schoeniclus rusticus;Bruant rustique;oui
 Emberiza spodocephala|Schoeniclus spodocephalus;Bruant masqué;oui
 Emberiza melanocephala;Bruant mélanocéphale;oui
 Emberiza bruniceps;Bruant à tête rousse;oui
-Emberiza calandra;Bruant proyer;
-Emberiza cia;Bruant fou;
-Emberiza hortulana;Bruant ortolan;
+Emberiza calandra;Bruant proyer;non
+Emberiza cia;Bruant fou;non
+Emberiza hortulana;Bruant ortolan;non
 Emberiza caesia;Bruant cendrillard;oui
-Emberiza cirlus;Bruant zizi;
+Emberiza cirlus;Bruant zizi;non
 Emberiza leucocephalos;Bruant à calotte blanche;oui
-Emberiza citrinella;Bruant jaune;
+Emberiza citrinella;Bruant jaune;non
 Zonotrichia albicollis;Bruant à gorge blanche;oui
 Zonotrichia leucophrys;Bruant à couronne blanche;oui
 Dolichonyx oryzivorus;Goglu des prés;oui
@@ -639,3 +639,4 @@ Setophaga pensylvanica;Paruline à flancs marron;oui
 Setophaga aestiva;Paruline jaune;oui
 Pheucticus ludovicianus;Cardinal à poitrine rose;oui
 Piranga olivacea;Tangara écarlate;oui
+Gavia pavifica;Plongeon du Pacifique;oui
